@@ -161,8 +161,9 @@
     var up = r.deltaCurrentYears >= 0;
 
     var html = '' +
-      '<div class="section-head">' +
+      '<div class="result-head-bar">' +
         '<h2>' + x.result_head + '</h2>' +
+        '<button class="btn dark btn-save-top" id="r-save-top">' + ICON('download', 18) + ' ' + x.save_result + '</button>' +
       '</div>' +
 
       '<div class="result-top">' +
@@ -230,17 +231,19 @@
     c.innerHTML = html;
     $('#r-again').onclick = function () { startAssess(); };
     $('#r-print').onclick = function () { window.print(); };
-    var rsave = $('#r-save');
-    if (rsave) rsave.onclick = function () {
+    function doSave(btn) {
       if (!(window.ADDAUTH && window.ADDAUTH.isSignedIn())) { window.ADDAUTH.signIn(); return; }
-      rsave.disabled = true; rsave.innerHTML = L().save_saving;
+      btn.disabled = true; btn.innerHTML = L().save_saving;
       window.ADDAUTH.api('/api/scores', { method: 'POST', body: JSON.stringify({
         score: r.score, tier: t(r.tier.label), age: r.age, sex: r.sex, bmi: r.bmi,
         baseline_le: r.baselineLE, adjusted_le: r.adjustedLE, delta_years: r.deltaCurrentYears,
         potential_days: r.totalPotentialDays, answers: state.answers
-      }) }).then(function () { rsave.innerHTML = ICON('check', 18) + ' ' + L().save_done; })
-        .catch(function () { rsave.disabled = false; rsave.innerHTML = ICON('download', 18) + ' ' + L().save_result; });
-    };
+      }) }).then(function () {
+        var done = ICON('check', 18) + ' ' + L().save_done;
+        ['r-save', 'r-save-top'].forEach(function (id) { var b = $('#' + id); if (b) { b.innerHTML = done; b.disabled = true; } });
+      }).catch(function () { btn.disabled = false; btn.innerHTML = ICON('download', 18) + ' ' + L().save_result; });
+    }
+    ['r-save', 'r-save-top'].forEach(function (id) { var b = $('#' + id); if (b) b.onclick = function () { doSave(b); }; });
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -350,6 +353,7 @@
       '<li>Holt-Lunstad et al. 2010/2015 — social connection & mortality (≈ smoking-level effect).</li>' +
       '<li>Alimujiang et al. 2019 — life purpose, lowest vs highest HR 2.43, JAMA Netw Open.</li>' +
       '<li>Li et al. 2018 — 5 low-risk lifestyle factors & life expectancy, Circulation.</li>' +
+      '<li>WHO Global Status Report on Road Safety / GBD — road-traffic injury, a leading cause of death (esp. motorcycles in Thailand).</li>' +
       '</ul>' + combine;
   }
 

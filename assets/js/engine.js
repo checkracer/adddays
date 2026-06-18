@@ -327,17 +327,61 @@ window.ADDDAYS = window.VITALIS = (function () {
           ]
         }
       ]
+    },
+    {
+      id: 'safety', icon: 'alert',
+      title: { th: 'ความปลอดภัย & อุบัติเหตุ', en: 'Safety & accidents' },
+      desc: { th: 'อุบัติเหตุเป็นสาเหตุการเสียชีวิตอันดับต้นๆ ของคนวัยหนุ่มสาว — โดยเฉพาะรถจักรยานยนต์ในไทย', en: 'Accidents are a leading cause of death for young adults — especially motorcycles in Thailand.' },
+      fields: [
+        { id: 'moto', type: 'segmented', pillar: 'safety', label: { th: 'รถจักรยานยนต์', en: 'Motorcycle' }, default: 'helmet',
+          options: [
+            { v: 'never', label: { th: 'ไม่ขับ/ไม่นั่ง', en: 'Don’t ride' }, eff: 0.2, sc: 100 },
+            { v: 'helmet', label: { th: 'ขับ–ใส่หมวกเสมอ', en: 'Ride — always helmet' }, eff: -0.5, sc: 65 },
+            { v: 'nohelmet', label: { th: 'ขับ–ไม่ค่อยใส่หมวก', en: 'Ride — rarely helmet' }, eff: -1.5, sc: 25 },
+            { v: 'risky', label: { th: 'ขับบ่อย/เร็ว/เสี่ยง', en: 'Ride often/fast/risky' }, eff: -2.2, sc: 0 }
+          ]
+        },
+        { id: 'driving', type: 'segmented', pillar: 'safety', label: { th: 'การขับรถยนต์', en: 'Car / driving' }, default: 'safe',
+          options: [
+            { v: 'safe', label: { th: 'คาดเข็มขัดเสมอ ขับระวัง', en: 'Always belt, careful' }, eff: 0.2, sc: 100 },
+            { v: 'mostly', label: { th: 'ส่วนใหญ่ปลอดภัย', en: 'Mostly safe' }, eff: -0.2, sc: 60 },
+            { v: 'risky', label: { th: 'ขับเร็ว/ไม่คาดเข็มขัด/ดื่มแล้วขับ', en: 'Speed / no belt / drink-drive' }, eff: -1.3, sc: 0 }
+          ]
+        },
+        { id: 'air', type: 'segmented', pillar: 'safety', label: { th: 'การเดินทางทางอากาศ', en: 'Air travel' }, default: 'commercial',
+          options: [
+            { v: 'commercial', label: { th: 'พาณิชย์ปกติ (ปลอดภัยมาก)', en: 'Commercial (very safe)' }, eff: 0, sc: 100 },
+            { v: 'frequent', label: { th: 'บินพาณิชย์บ่อยมาก', en: 'Very frequent commercial' }, eff: 0, sc: 92 },
+            { v: 'private', label: { th: 'เครื่องเล็ก/ส่วนตัว/กระโดดร่ม', en: 'Small/private aircraft, skydiving' }, eff: -0.6, sc: 0 }
+          ]
+        },
+        { id: 'extreme', type: 'segmented', pillar: 'safety', label: { th: 'กีฬาผาดโผน', en: 'Extreme sports' }, default: 'none',
+          options: [
+            { v: 'none', label: { th: 'ไม่เล่น', en: 'None' }, eff: 0.1, sc: 100 },
+            { v: 'protected', label: { th: 'เล่นบ้าง มีอุปกรณ์ป้องกัน', en: 'Sometimes, with gear' }, eff: -0.3, sc: 55 },
+            { v: 'frequent', label: { th: 'เล่นประจำ ความเสี่ยงสูง', en: 'Regularly, high-risk' }, eff: -1.0, sc: 0 }
+          ]
+        },
+        { id: 'occupation', type: 'segmented', pillar: 'safety', label: { th: 'อาชีพเสี่ยง', en: 'Risky occupation' }, default: 'safe',
+          options: [
+            { v: 'safe', label: { th: 'งานทั่วไป (ปลอดภัย)', en: 'Low-risk job' }, eff: 0.1, sc: 100 },
+            { v: 'moderate', label: { th: 'เสี่ยงปานกลาง', en: 'Moderate risk' }, eff: -0.5, sc: 55 },
+            { v: 'high', label: { th: 'เสี่ยงสูง (ก่อสร้าง/เหมือง/ดับเพลิง)', en: 'High-risk (construction/mining/etc.)' }, eff: -1.5, sc: 0 }
+          ]
+        }
+      ]
     }
   ];
 
   /* ---- Pillars (for the radar + headline cards) ---- */
   var PILLARS = {
-    movement: { label: { th: 'ออกกำลังกาย', en: 'Movement' }, icon: 'activity', weight: 0.18 },
-    nutrition: { label: { th: 'โภชนาการ', en: 'Nutrition' }, icon: 'leaf', weight: 0.18 },
-    body: { label: { th: 'ตัวชี้วัดกาย', en: 'Body & vitals' }, icon: 'heart', weight: 0.22 },
-    rest: { label: { th: 'การนอน', en: 'Sleep' }, icon: 'moon', weight: 0.10 },
-    mind: { label: { th: 'จิตใจ & สังคม', en: 'Mind & social' }, icon: 'smile', weight: 0.15 },
-    prevention: { label: { th: 'การป้องกัน', en: 'Prevention' }, icon: 'shield', weight: 0.17 }
+    movement: { label: { th: 'ออกกำลังกาย', en: 'Movement' }, icon: 'activity', weight: 0.17 },
+    nutrition: { label: { th: 'โภชนาการ', en: 'Nutrition' }, icon: 'leaf', weight: 0.17 },
+    body: { label: { th: 'ตัวชี้วัดกาย', en: 'Body & vitals' }, icon: 'heart', weight: 0.21 },
+    rest: { label: { th: 'การนอน', en: 'Sleep' }, icon: 'moon', weight: 0.09 },
+    mind: { label: { th: 'จิตใจ & สังคม', en: 'Mind & social' }, icon: 'smile', weight: 0.14 },
+    prevention: { label: { th: 'การป้องกัน', en: 'Prevention' }, icon: 'shield', weight: 0.14 },
+    safety: { label: { th: 'ความปลอดภัย', en: 'Safety' }, icon: 'alert', weight: 0.08 }
   };
 
   /* ---- Recommendation copy per field (shown when sub-optimal) ---- */
@@ -362,7 +406,12 @@ window.ADDDAYS = window.VITALIS = (function () {
     social: { th: 'ลงทุนกับความสัมพันธ์ — พบเพื่อน ครอบครัว ชุมชน', en: 'Invest in relationships — friends, family, community.' },
     purpose: { th: 'หาเป้าหมาย/กิจกรรมที่มีความหมายในแต่ละวัน', en: 'Cultivate daily purpose and meaning.' },
     smoking: { th: 'เลิกบุหรี่ — ตัวแปรเดี่ยวที่ยืดอายุได้มากที่สุด', en: 'Quit smoking — the single biggest lever.' },
-    checkups: { th: 'ตรวจสุขภาพ/คัดกรองโรคประจำปี เพื่อพบความเสี่ยงแต่เนิ่นๆ', en: 'Get yearly check-ups & age-appropriate screening.' }
+    checkups: { th: 'ตรวจสุขภาพ/คัดกรองโรคประจำปี เพื่อพบความเสี่ยงแต่เนิ่นๆ', en: 'Get yearly check-ups & age-appropriate screening.' },
+    moto: { th: 'สวมหมวกกันน็อกทุกครั้ง ขับช้าลง และลดการใช้มอเตอร์ไซค์ถ้าทำได้', en: 'Always wear a helmet, slow down, and ride less when you can.' },
+    driving: { th: 'คาดเข็มขัดนิรภัยทุกครั้ง ไม่ขับเร็ว และไม่ดื่มแล้วขับ', en: 'Always buckle up, don’t speed, and never drink-drive.' },
+    air: { th: 'การบินพาณิชย์ปลอดภัยมาก ระวังเฉพาะเครื่องเล็ก/กิจกรรมทางอากาศเสี่ยง', en: 'Commercial flying is very safe — take care only with small aircraft / risky air sports.' },
+    extreme: { th: 'ใช้อุปกรณ์ป้องกันมาตรฐานทุกครั้งเมื่อเล่นกีฬาผาดโผน', en: 'Always use proper safety gear for extreme sports.' },
+    occupation: { th: 'ปฏิบัติตามมาตรฐานความปลอดภัยในงานและใช้อุปกรณ์ป้องกัน (PPE)', en: 'Follow workplace safety standards and use protective equipment (PPE).' }
   };
 
   // Prompts for clinical values marked "unknown" — worth measuring, but with no
