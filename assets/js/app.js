@@ -52,6 +52,7 @@
 
   /* ============ navigation between views ============ */
   function show(view) {
+    if (view !== 'profile' && typeof stopCountdown === 'function') stopCountdown();
     ['home', 'assess', 'results', 'learn', 'profile'].forEach(function (v) {
       $('#' + v).classList.toggle('hidden', v !== view);
     });
@@ -490,7 +491,38 @@
 
   function showProfile() { show('profile'); renderProfile(); }
 
+  /* live countdown of estimated time remaining (from the latest assessment) */
+  var cdTimer = null;
+  function stopCountdown() { if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function deathTsFrom(s) {
+    var yearsLeft = (+s.adjusted_le) - (+s.age);
+    var assessTs = new Date(String(s.created_at).replace(' ', 'T') + 'Z').getTime();
+    if (isNaN(assessTs)) assessTs = Date.now();
+    return assessTs + yearsLeft * 365.25 * 86400000;
+  }
+  function startCountdown(deathTs) {
+    stopCountdown();
+    var Y = 365.25 * 86400000;
+    function tick() {
+      var rem = deathTs - Date.now(); if (rem < 0) rem = 0;
+      var y = Math.floor(rem / Y); rem -= y * Y;
+      var d = Math.floor(rem / 86400000); rem -= d * 86400000;
+      var h = Math.floor(rem / 3600000); rem -= h * 3600000;
+      var m = Math.floor(rem / 60000); rem -= m * 60000;
+      var sec = Math.floor(rem / 1000);
+      var set = function (id, v) { var el = $('#' + id); if (el) el.textContent = v; };
+      set('cd-y', y); set('cd-d', d); set('cd-h', pad2(h)); set('cd-m', pad2(m)); set('cd-s', pad2(sec));
+    }
+    tick(); cdTimer = setInterval(tick, 1000);
+  }
+  function cdUnit(id, label) { return '<span class="cd-unit"><b id="' + id + '">--</b><small>' + label + '</small></span>'; }
+  function statCard(color, val, label) {
+    return '<div class="dash-stat"><div class="ds-val" style="color:' + color + '">' + val + '</div><div class="ds-lbl">' + label + '</div></div>';
+  }
+
   function renderProfile() {
+    stopCountdown();
     var x = L(), c = $('#profile-body');
     if (!c) return;
     if (!window.ADDAUTH || !window.ADDAUTH.isSignedIn()) {
@@ -505,19 +537,25 @@
     var fname = (u && u.firstName) || '';
     c.innerHTML =
       '<div class="section-head" style="text-align:left"><h2 style="text-align:left">' + x.profile_title + '</h2><p style="margin:2px 0 0">' + x.profile_sub + '</p></div>' +
-      '<div class="profile-grid">' +
-        '<div class="card profile-card">' +
-          '<div class="pf-id"><span class="pf-av-lg">' + (fname.charAt(0) || (email.charAt(0)) || '?').toUpperCase() + '</span>' +
-            '<div><div class="pf-name">' + esc(fname || email) + '</div><div class="pf-email">' + esc(email) + '</div></div></div>' +
-          '<label class="q" style="margin-top:14px">' + x.profile_name + '</label>' +
-          '<input id="pf-display" type="text" class="pf-input" placeholder="' + esc(fname) + '">' +
-          '<div class="pf-actions"><button class="btn dark" id="pf-save">' + x.profile_save + '</button>' +
-            '<button class="btn plain" id="pf-signout">' + x.profile_signout + '</button></div>' +
+      '<div class="countdown-card" id="cd-card">' +
+        '<div class="cd-label">' + ICON('clock', 16) + ' ' + x.cd_label + '</div>' +
+        '<div class="cd-timer">' +
+          cdUnit('cd-y', x.cd_yr) + cdUnit('cd-d', x.cd_day) + cdUnit('cd-h', x.cd_hr) + cdUnit('cd-m', x.cd_min) + cdUnit('cd-s', x.cd_sec) +
         '</div>' +
-        '<div class="card history-card" id="pf-history"><div class="le-label">' + x.profile_history + '</div><div class="muted" style="margin-top:10px">…</div></div>' +
+        '<div class="cd-sub" id="cd-sub">' + x.cd_sub + '</div>' +
+      '</div>' +
+      '<div class="dash-stats" id="dash-stats"></div>' +
+      '<div class="card history-card" id="pf-history"><div class="le-label">' + x.profile_history + '</div><div class="muted" style="margin-top:10px">…</div></div>' +
+      '<div class="card profile-card dash-account">' +
+        '<div class="pf-id"><span class="pf-av-lg">' + (fname.charAt(0) || (email.charAt(0)) || '?').toUpperCase() + '</span>' +
+          '<div><div class="pf-name">' + esc(fname || email) + '</div><div class="pf-email">' + esc(email) + '</div></div></div>' +
+        '<label class="q" style="margin-top:14px">' + x.profile_name + '</label>' +
+        '<input id="pf-display" type="text" class="pf-input" placeholder="' + esc(fname) + '">' +
+        '<div class="pf-actions"><button class="btn dark" id="pf-save">' + x.profile_save + '</button>' +
+          '<button class="btn plain" id="pf-signout">' + x.profile_signout + '</button></div>' +
       '</div>';
 
-    $('#pf-signout').onclick = function () { window.ADDAUTH.signOut(); show('home'); };
+    $('#pf-signout').onclick = function () { stopCountdown(); window.ADDAUTH.signOut(); show('home'); };
     $('#pf-save').onclick = function () {
       var v = $('#pf-display').value.trim(); if (!v) return;
       var btn = $('#pf-save'); btn.disabled = true;
@@ -526,17 +564,39 @@
         .catch(function () { btn.disabled = false; });
     };
     window.ADDAUTH.api('/api/profile').then(function (p) { if (p && p.display_name) $('#pf-display').value = p.display_name; }).catch(function () {});
-    window.ADDAUTH.api('/api/scores').then(function (d) { renderHistory(d.scores || []); })
+    window.ADDAUTH.api('/api/scores').then(function (d) { renderDashboard(d.scores || []); })
       .catch(function (e) { var h = $('#pf-history'); if (h) h.innerHTML = '<div class="le-label">' + x.profile_history + '</div><div class="muted" style="margin-top:10px">' + esc(e.message) + '</div>'; });
+  }
+
+  function renderDashboard(scores) {
+    var x = L();
+    if (!scores.length) {
+      var cd = $('#cd-card');
+      if (cd) {
+        cd.innerHTML = '<div class="cd-label">' + ICON('clock', 16) + ' ' + x.cd_label + '</div>' +
+          '<div class="cd-none">' + x.cd_none + '</div>' +
+          '<div style="margin-top:16px"><button class="btn" data-start>' + x.profile_assess + ' ' + ICON('arrowRight', 18) + '</button></div>';
+        cd.querySelectorAll('[data-start]').forEach(function (b) { b.onclick = startAssess; });
+      }
+      var ds = $('#dash-stats'); if (ds) ds.innerHTML = '';
+      renderHistory([]);
+      return;
+    }
+    var latest = scores[scores.length - 1];
+    startCountdown(deathTsFrom(latest));
+    var ds2 = $('#dash-stats');
+    if (ds2) ds2.innerHTML =
+      statCard(barColor(latest.score), latest.score, x.dash_score) +
+      statCard('var(--teal-deep)', (Math.round(latest.adjusted_le * 10) / 10) + ' <small style="font-size:14px">' + x.years + '</small>', x.dash_le) +
+      statCard('var(--emerald)', '+' + Number(latest.potential_days || 0).toLocaleString() + ' <small style="font-size:14px">' + x.days + '</small>', x.dash_pot);
+    renderHistory(scores);
   }
 
   function renderHistory(scores) {
     var x = L(), h = $('#pf-history'); if (!h) return;
     if (!scores.length) {
       h.innerHTML = '<div class="le-label">' + x.profile_history + '</div>' +
-        '<div class="allgood" style="margin-top:12px">' + x.profile_nohistory + '</div>' +
-        '<div style="text-align:center;margin-top:14px"><button class="btn dark" id="pf-assess">' + x.profile_assess + '</button></div>';
-      var b = $('#pf-assess'); if (b) b.onclick = startAssess;
+        '<div class="allgood" style="margin-top:12px">' + x.profile_nohistory + '</div>';
       return;
     }
     var rows = scores.slice().reverse().map(function (s) {

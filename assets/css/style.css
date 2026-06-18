@@ -200,6 +200,30 @@ button { font-family: inherit; cursor: pointer; }
 .hist-le { color: var(--ink); font-weight: 600; }
 .hist-pot { color: var(--emerald); font-weight: 700; text-align: right; font-size: 13px; }
 
+/* ---------- dashboard: countdown + stats ---------- */
+.countdown-card { margin: 18px 0 20px; text-align: center; color: #eafaf5; border-radius: 20px; padding: 30px 24px 26px; box-shadow: var(--shadow);
+  background: radial-gradient(680px 340px at 50% -25%, rgba(16,185,129,.24), transparent 62%), linear-gradient(160deg, #0b2e2a 0%, #06201d 100%); }
+.cd-label { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6ee7c4; }
+.cd-label .icon { color: #34d399; }
+.cd-timer { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 18px 0 12px; flex-wrap: wrap; }
+.cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 62px; }
+.cd-unit b { font-size: clamp(34px, 6vw, 54px); font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.cd-unit small { font-size: 12px; color: #9fd8cc; margin-top: 7px; font-weight: 600; letter-spacing: .02em; }
+.cd-sub { font-size: 13.5px; color: #bfe6dd; max-width: 540px; margin: 6px auto 0; }
+.cd-none { font-size: 16px; color: #c7e9e1; margin-top: 14px; }
+
+.dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.dash-stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 16px; text-align: center; box-shadow: var(--shadow-sm); }
+.ds-val { font-size: 26px; font-weight: 800; line-height: 1; }
+.ds-lbl { font-size: 12.5px; color: var(--ink-faint); margin-top: 7px; }
+.history-card { margin-bottom: 20px; }
+.dash-account { max-width: 480px; }
+@media (max-width: 560px) {
+  .dash-stats { grid-template-columns: 1fr; }
+  .cd-timer { gap: 10px; }
+  .cd-unit { min-width: 52px; }
+}
+
 /* ---------- pillars strip ---------- */
 .pillars { padding: 56px 0; }
 .pillars h2, .section-head h2 { text-align: center; font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; color: var(--teal-deep); letter-spacing: -.01em; }
