@@ -353,7 +353,8 @@
       '<li>Holt-Lunstad et al. 2010/2015 — social connection & mortality (≈ smoking-level effect).</li>' +
       '<li>Alimujiang et al. 2019 — life purpose, lowest vs highest HR 2.43, JAMA Netw Open.</li>' +
       '<li>Li et al. 2018 — 5 low-risk lifestyle factors & life expectancy, Circulation.</li>' +
-      '<li>WHO Global Status Report on Road Safety / GBD — road-traffic injury, a leading cause of death (esp. motorcycles in Thailand).</li>' +
+      ((window.ADDAYS_CONFIG && window.ADDAYS_CONFIG.accidentEnabled) ?
+        '<li>WHO Road Safety (Thailand ~32.7/100k road deaths, ~75% motorcyclists; #1 cause of death ages 10–29) · Cochrane/Liu — helmets cut death risk ~42% (OR 0.58) · NSC — commercial aviation ≈ 0 risk vs general aviation · WHO–ILO occupational injury — the Safety & accidents factor.</li>' : '') +
       '</ul>' + combine;
   }
 

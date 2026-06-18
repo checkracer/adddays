@@ -561,6 +561,14 @@ window.ADDDAYS = window.VITALIS = (function () {
     return { key: 'risk', label: { th: 'ต้องดูแลด่วน', en: 'At risk' }, color: '#ef4444' };
   }
 
+  // V1 (longevity only) vs V2 (+ accident): drop the Safety & accidents section
+  // and pillar unless the runtime config enables it. Score normalises by the sum
+  // of present pillar weights, so no re-weighting is needed.
+  if (!(window.ADDAYS_CONFIG && window.ADDAYS_CONFIG.accidentEnabled)) {
+    SECTIONS = SECTIONS.filter(function (s) { return s.id !== 'safety'; });
+    delete PILLARS.safety;
+  }
+
   return {
     SECTIONS: SECTIONS,
     PILLARS: PILLARS,
