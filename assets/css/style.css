@@ -375,6 +375,18 @@ select.sel:focus { outline: 0; border-color: var(--teal); box-shadow: 0 0 0 3px 
 
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
+/* mode picker (Longevity Score vs Life Score) */
+.mode-pick { margin: 0 0 24px; }
+.mode-pick-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #8fc9bd; margin-bottom: 8px; }
+.mode-seg { display: inline-flex; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 5px; flex-wrap: wrap; }
+.mode-seg button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; border: 0; background: transparent; cursor: pointer; padding: 8px 16px; border-radius: 10px; font-family: inherit; text-align: left; transition: all .14s; }
+.mode-seg button b { font-size: 14.5px; font-weight: 800; color: #eafaf5; }
+.mode-seg button small { font-size: 11px; color: #9fb8b2; }
+.mode-seg button:hover:not(.on) { background: rgba(255,255,255,.07); }
+.mode-seg button.on { background: #fff; box-shadow: 0 4px 14px -6px rgba(0,0,0,.4); }
+.mode-seg button.on b { color: var(--teal-deep); }
+.mode-seg button.on small { color: var(--teal); }
+
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--ink-faint); font-size: 12.5px; }
 .foot .powered { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--ink-faint); font-size: 12px; font-weight: 600; text-decoration: none; }

@@ -9,6 +9,7 @@
 
   function L() { return window.I18N[window.APP_LANG]; }
   function t(o) { return E.t(o); }
+  function scoreName() { return (window.ADDAYS_CONFIG && window.ADDAYS_CONFIG.mode === 'life') ? 'Life Score' : 'Longevity Score'; }
   function $(s, r) { return (r || document).querySelector(s); }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
 
@@ -169,7 +170,7 @@
       '<div class="result-top">' +
         '<div class="card gauge-card">' +
           gaugeSVG(r.score, r.tier.color) +
-          '<div class="score-label">' + x.score_label + '</div>' +
+          '<div class="score-label">' + scoreName() + '</div>' +
           '<div class="tier" style="color:' + r.tier.color + '">' + t(r.tier.label) + '</div>' +
         '</div>' +
 
@@ -638,6 +639,16 @@
     document.querySelectorAll('[data-start]').forEach(function (b) { b.onclick = startAssess; });
     document.querySelectorAll('[data-learn]').forEach(function (b) { b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); showLearn(); }; });
     document.querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); show('home'); }; });
+    var seg = $('#mode-seg');
+    if (seg) seg.querySelectorAll('button').forEach(function (b) {
+      var m = b.getAttribute('data-mode');
+      b.classList.toggle('on', m === window.ADDAYS_CONFIG.mode);
+      b.onclick = function () {
+        if (m === window.ADDAYS_CONFIG.mode) return;
+        window.ADDAYS_CONFIG.setMode(m);
+        location.reload();
+      };
+    });
     window.addEventListener('adddays-open-profile', showProfile);
     if (window.ADDAUTH) {
       window.ADDAUTH.subscribe(function () {

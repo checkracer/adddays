@@ -1,9 +1,18 @@
 /* AddDays — runtime config (loaded before engine.js).
-   Two versions from ONE codebase, switched by host:
-   - V1 (longevity only)            → adddays.com / adddays.pages.dev
-   - V2 (longevity + accident risk) → adddays-v2.pages.dev  (or ?v2 for local testing)
-   The engine drops the "Safety & accidents" section + pillar when accidentEnabled is false. */
-window.ADDAYS_CONFIG = {
-  accidentEnabled: /adddays-v2/i.test(location.hostname) || /[?&]v2(\b|=)/.test(location.search),
-  version: (/adddays-v2/i.test(location.hostname) || /[?&]v2(\b|=)/.test(location.search)) ? 'V2' : 'V1'
-};
+   ONE site, two assessment modes the user picks on the home page:
+   - 'longevity' → Longevity Score (health & habits only)
+   - 'life'      → Life Score (Longevity + accident/external-cause risk)
+   The engine drops the "Safety & accidents" section + pillar when accidentEnabled is false.
+   Changing mode persists to localStorage; the page reloads so the engine re-reads it. */
+window.ADDAYS_CONFIG = (function () {
+  var KEY = 'adddays_mode';
+  var mode = 'longevity';
+  try { var s = localStorage.getItem(KEY); if (s === 'life' || s === 'longevity') mode = s; } catch (e) {}
+  // back-compat: the old adddays-v2 host still defaults to Life Score
+  try { if (s == null && /adddays-v2/i.test(location.hostname)) mode = 'life'; } catch (e) {}
+  return {
+    mode: mode,
+    accidentEnabled: mode === 'life',
+    setMode: function (m) { if (m !== 'life' && m !== 'longevity') return; try { localStorage.setItem(KEY, m); } catch (e) {} }
+  };
+})();
