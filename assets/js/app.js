@@ -409,15 +409,47 @@
   ];
   function renderHome() {
     var box = $('#home-levers');
-    if (!box) return;
-    box.innerHTML = HOME_LEVERS.map(function (l) {
-      return '<div class="lever-stat">' +
-        '<div class="ls-ic">' + ICON(l.icon, 20) + '</div>' +
-        '<div class="ls-num">' + l.num + ' <span>' + t(l.unit) + '</span></div>' +
-        '<div class="ls-label">' + t(l.label) + '</div>' +
-        '<div class="ls-src">' + l.src + '</div>' +
-      '</div>';
-    }).join('');
+    if (box) {
+      box.innerHTML = HOME_LEVERS.map(function (l) {
+        return '<div class="lever-stat">' +
+          '<div class="ls-ic">' + ICON(l.icon, 20) + '</div>' +
+          '<div class="ls-num">' + l.num + ' <span>' + t(l.unit) + '</span></div>' +
+          '<div class="ls-label">' + t(l.label) + '</div>' +
+          '<div class="ls-src">' + l.src + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    renderAI();
+  }
+
+  /* ============ AI / deep-research story ============ */
+  var AI_FLOW = [
+    { icon: 'globe', t: { th: 'Deep Research', en: 'Deep Research' }, d: { th: 'AI กวาดอ่านงานวิจัยชั้นนำ (NEJM · Lancet · JAMA · PLoS)', en: 'AI sweeps top journals (NEJM · Lancet · JAMA · PLoS)' } },
+    { icon: 'spark', t: { th: 'AI สังเคราะห์', en: 'AI synthesis' }, d: { th: 'กลั่นเป็นโมเดลคะแนน + ตรวจสอบแบบ adversarial', en: 'Distilled into a scoring model, adversarially checked' } },
+    { icon: 'pulse', t: { th: 'Longevity Score', en: 'Longevity Score' }, d: { th: 'คำนวณอายุขัยของคุณจากทุกปัจจัย', en: 'Computes your lifespan from every factor' } },
+    { icon: 'trend', t: { th: 'Add Days Plan', en: 'Add-days plan' }, d: { th: 'บอกว่าแต่ละพฤติกรรมยืดอายุได้กี่วัน', en: 'Shows how many days each habit can add' } }
+  ];
+  var AI_STATS = [
+    { num: '10M+', label: { th: 'คนในงานวิจัยอ้างอิง', en: 'people in the evidence' } },
+    { num: '20+', label: { th: 'ปัจจัยสุขภาพที่วิเคราะห์', en: 'health factors analysed' } },
+    { num: '~14', unit: { th: 'ปี', en: 'yrs' }, label: { th: 'เพดานยืดอายุ (Li 2018)', en: 'add-life ceiling (Li 2018)' } }
+  ];
+  function renderAI() {
+    var flow = $('#ai-flow');
+    if (flow) {
+      flow.innerHTML = AI_FLOW.map(function (s, i) {
+        return '<div class="ai-step"><div class="ai-step-ic">' + ICON(s.icon, 22) + '</div>' +
+          '<div class="ai-step-no">0' + (i + 1) + '</div>' +
+          '<h3>' + t(s.t) + '</h3><p>' + t(s.d) + '</p></div>';
+      }).join('<div class="ai-arrow">' + ICON('arrowRight', 22) + '</div>');
+    }
+    var stats = $('#ai-stats');
+    if (stats) {
+      stats.innerHTML = AI_STATS.map(function (s) {
+        return '<div class="ai-stat"><div class="ai-stat-num">' + s.num + (s.unit ? ' <span>' + t(s.unit) + '</span>' : '') + '</div>' +
+          '<div class="ai-stat-label">' + t(s.label) + '</div></div>';
+      }).join('');
+    }
   }
 
   /* ============ boot ============ */
