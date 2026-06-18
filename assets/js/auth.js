@@ -6,6 +6,9 @@ window.ADDAUTH = (function () {
   var PK = 'pk_live_Y2xlcmsucnVubmVyaWQucnVuJA';     // Runner ID public key
   var SIGNIN = 'https://accounts.runnerid.run/sign-in';
   var SIGNUP = 'https://accounts.runnerid.run/sign-up';
+  // Live AddDays domains are satellites of the Runner ID primary. On localhost we
+  // skip the satellite flags (Clerk.load would throw "Missing domain" there).
+  var IS_SAT = /(^|\.)adddays\.com$/.test(location.hostname) || /\.pages\.dev$/.test(location.hostname);
   var clerk = null, loadP = null, subs = [];
 
   function L() { return (window.I18N && window.I18N[window.APP_LANG || 'th']) || {}; }
@@ -17,11 +20,11 @@ window.ADDAUTH = (function () {
       var s = document.createElement('script');
       s.async = true; s.crossOrigin = 'anonymous';
       s.setAttribute('data-clerk-publishable-key', PK);
-      s.setAttribute('data-clerk-domain', location.hostname);   // satellite
+      if (IS_SAT) s.setAttribute('data-clerk-domain', location.hostname);   // satellite
       s.src = 'https://clerk.runnerid.run/npm/@clerk/clerk-js@5/dist/clerk.browser.js';
       s.onload = function () {
         if (!window.Clerk || typeof window.Clerk.load !== 'function') { reject(new Error('Clerk not ready')); return; }
-        window.Clerk.load({ isSatellite: true, signInUrl: SIGNIN, signUpUrl: SIGNUP })
+        window.Clerk.load(IS_SAT ? { isSatellite: true, signInUrl: SIGNIN, signUpUrl: SIGNUP } : {})
           .then(function () {
             clerk = window.Clerk;
             if (clerk.addListener) clerk.addListener(function () { notify(); });
@@ -61,10 +64,13 @@ window.ADDAUTH = (function () {
   }
 
   function signIn() {
-    load().then(function (c) {
-      if (c.redirectToSignIn) c.redirectToSignIn({ redirectUrl: location.href });
-      else location.href = SIGNIN + '?redirect_url=' + encodeURIComponent(location.href);
-    }).catch(function () { location.href = SIGNIN + '?redirect_url=' + encodeURIComponent(location.href); });
+    // The Clerk Account Portal won't redirect cross-domain straight to a satellite,
+    // so bounce through the primary (runnerid.run, which Clerk allows). runnerid.run
+    // reads ?clerk_return and sends the user back to the satellite, where the session
+    // then syncs. (Proven live on scenicmarathon.com — redirectToSignIn alone leaves
+    // the user stranded on the Runner ID profile.)
+    var bounce = 'https://runnerid.run/?clerk_return=' + encodeURIComponent(location.href);
+    location.href = SIGNIN + (SIGNIN.indexOf('?') >= 0 ? '&' : '?') + 'redirect_url=' + encodeURIComponent(bounce);
   }
   function signOut() {
     if (!clerk) return;
