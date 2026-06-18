@@ -26,15 +26,18 @@
     renderHome();
     $('#lang-th').classList.toggle('on', l === 'th');
     $('#lang-en').classList.toggle('on', l === 'en');
+    if (window.ADDAUTH) window.ADDAUTH.updateNav();
     var view = currentView();
     if (view === 'assess') renderStep();
     else if (view === 'results' && state.last) renderResults(state.last, true);
     else if (view === 'learn') renderLearn();
+    else if (view === 'profile') renderProfile();
   }
   function currentView() {
     if (!$('#results').classList.contains('hidden')) return 'results';
     if (!$('#assess').classList.contains('hidden')) return 'assess';
     if (!$('#learn').classList.contains('hidden')) return 'learn';
+    if (!$('#profile').classList.contains('hidden')) return 'profile';
     return 'home';
   }
 
@@ -49,7 +52,7 @@
 
   /* ============ navigation between views ============ */
   function show(view) {
-    ['home', 'assess', 'results', 'learn'].forEach(function (v) {
+    ['home', 'assess', 'results', 'learn', 'profile'].forEach(function (v) {
       $('#' + v).classList.toggle('hidden', v !== view);
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -218,13 +221,25 @@
       '<div class="disclaimer">' + ICON('info', 18) + '<span>' + x.disclaimer + '</span></div>' +
 
       '<div class="result-actions">' +
-        '<button class="btn dark" id="r-again">' + ICON('refresh', 18) + ' ' + x.again + '</button>' +
+        '<button class="btn dark" id="r-save">' + ICON('download', 18) + ' ' + ((window.ADDAUTH && window.ADDAUTH.isSignedIn()) ? x.save_result : x.save_login) + '</button>' +
+        '<button class="btn plain" id="r-again">' + ICON('refresh', 18) + ' ' + x.again + '</button>' +
         '<button class="btn secondary" id="r-print">' + ICON('print', 18) + ' ' + x.print + '</button>' +
       '</div>';
 
     c.innerHTML = html;
     $('#r-again').onclick = function () { startAssess(); };
     $('#r-print').onclick = function () { window.print(); };
+    var rsave = $('#r-save');
+    if (rsave) rsave.onclick = function () {
+      if (!(window.ADDAUTH && window.ADDAUTH.isSignedIn())) { window.ADDAUTH.signIn(); return; }
+      rsave.disabled = true; rsave.innerHTML = L().save_saving;
+      window.ADDAUTH.api('/api/scores', { method: 'POST', body: JSON.stringify({
+        score: r.score, tier: t(r.tier.label), age: r.age, sex: r.sex, bmi: r.bmi,
+        baseline_le: r.baselineLE, adjusted_le: r.adjustedLE, delta_years: r.deltaCurrentYears,
+        potential_days: r.totalPotentialDays, answers: state.answers
+      }) }).then(function () { rsave.innerHTML = ICON('check', 18) + ' ' + L().save_done; })
+        .catch(function () { rsave.disabled = false; rsave.innerHTML = ICON('download', 18) + ' ' + L().save_result; });
+    };
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -452,6 +467,91 @@
     }
   }
 
+  /* ============ my profile + score history ============ */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmtDate(s) {
+    try { return new Date(String(s).replace(' ', 'T') + 'Z').toLocaleDateString(window.APP_LANG === 'th' ? 'th-TH' : 'en-US', { day: 'numeric', month: 'short', year: '2-digit' }); }
+    catch (e) { return String(s); }
+  }
+  function clampN(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function sparkline(scores) {
+    if (scores.length < 2) return '';
+    var w = 560, h = 120, pad = 16, n = scores.length;
+    var xs = scores.map(function (_, i) { return pad + i * (w - 2 * pad) / (n - 1); });
+    var ys = scores.map(function (s) { return h - pad - (clampN(+s.score || 0, 0, 100) / 100) * (h - 2 * pad); });
+    var d = xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + ys[i].toFixed(1); }).join(' ');
+    var area = 'M' + xs[0].toFixed(1) + ' ' + (h - pad) + ' ' + d.slice(1) + ' L' + xs[n - 1].toFixed(1) + ' ' + (h - pad) + ' Z';
+    var dots = xs.map(function (x, i) { return '<circle cx="' + x.toFixed(1) + '" cy="' + ys[i].toFixed(1) + '" r="4" fill="#0d9488"/>'; }).join('');
+    return '<svg class="sparkline" viewBox="0 0 ' + w + ' ' + h + '" width="100%" preserveAspectRatio="none">' +
+      '<path d="' + area + '" fill="rgba(13,148,136,.10)" stroke="none"/>' +
+      '<path d="' + d + '" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + dots + '</svg>';
+  }
+
+  function showProfile() { show('profile'); renderProfile(); }
+
+  function renderProfile() {
+    var x = L(), c = $('#profile-body');
+    if (!c) return;
+    if (!window.ADDAUTH || !window.ADDAUTH.isSignedIn()) {
+      c.innerHTML = '<div class="profile-signin card">' +
+        '<h2>' + x.profile_title + '</h2><p>' + x.save_login + '</p>' +
+        '<button class="btn dark" id="p-signin">' + ICON('arrowRight', 18) + ' ' + x.auth_signin + '</button></div>';
+      var sb = $('#p-signin'); if (sb) sb.onclick = function () { window.ADDAUTH.signIn(); };
+      return;
+    }
+    var u = window.ADDAUTH.getUser();
+    var email = (u && u.primaryEmailAddress && u.primaryEmailAddress.emailAddress) || '';
+    var fname = (u && u.firstName) || '';
+    c.innerHTML =
+      '<div class="section-head" style="text-align:left"><h2 style="text-align:left">' + x.profile_title + '</h2><p style="margin:2px 0 0">' + x.profile_sub + '</p></div>' +
+      '<div class="profile-grid">' +
+        '<div class="card profile-card">' +
+          '<div class="pf-id"><span class="pf-av-lg">' + (fname.charAt(0) || (email.charAt(0)) || '?').toUpperCase() + '</span>' +
+            '<div><div class="pf-name">' + esc(fname || email) + '</div><div class="pf-email">' + esc(email) + '</div></div></div>' +
+          '<label class="q" style="margin-top:14px">' + x.profile_name + '</label>' +
+          '<input id="pf-display" type="text" class="pf-input" placeholder="' + esc(fname) + '">' +
+          '<div class="pf-actions"><button class="btn dark" id="pf-save">' + x.profile_save + '</button>' +
+            '<button class="btn plain" id="pf-signout">' + x.profile_signout + '</button></div>' +
+        '</div>' +
+        '<div class="card history-card" id="pf-history"><div class="le-label">' + x.profile_history + '</div><div class="muted" style="margin-top:10px">…</div></div>' +
+      '</div>';
+
+    $('#pf-signout').onclick = function () { window.ADDAUTH.signOut(); show('home'); };
+    $('#pf-save').onclick = function () {
+      var v = $('#pf-display').value.trim(); if (!v) return;
+      var btn = $('#pf-save'); btn.disabled = true;
+      window.ADDAUTH.api('/api/profile', { method: 'PUT', body: JSON.stringify({ display_name: v }) })
+        .then(function () { btn.textContent = x.profile_saved; })
+        .catch(function () { btn.disabled = false; });
+    };
+    window.ADDAUTH.api('/api/profile').then(function (p) { if (p && p.display_name) $('#pf-display').value = p.display_name; }).catch(function () {});
+    window.ADDAUTH.api('/api/scores').then(function (d) { renderHistory(d.scores || []); })
+      .catch(function (e) { var h = $('#pf-history'); if (h) h.innerHTML = '<div class="le-label">' + x.profile_history + '</div><div class="muted" style="margin-top:10px">' + esc(e.message) + '</div>'; });
+  }
+
+  function renderHistory(scores) {
+    var x = L(), h = $('#pf-history'); if (!h) return;
+    if (!scores.length) {
+      h.innerHTML = '<div class="le-label">' + x.profile_history + '</div>' +
+        '<div class="allgood" style="margin-top:12px">' + x.profile_nohistory + '</div>' +
+        '<div style="text-align:center;margin-top:14px"><button class="btn dark" id="pf-assess">' + x.profile_assess + '</button></div>';
+      var b = $('#pf-assess'); if (b) b.onclick = startAssess;
+      return;
+    }
+    var rows = scores.slice().reverse().map(function (s) {
+      return '<div class="hist-row">' +
+        '<div class="hist-date">' + fmtDate(s.created_at) + '</div>' +
+        '<div class="hist-score" style="color:' + barColor(s.score) + '">' + s.score + '</div>' +
+        '<div class="hist-le">' + (s.adjusted_le != null ? (Math.round(s.adjusted_le * 10) / 10) + ' ' + x.years : '—') + '</div>' +
+        '<div class="hist-pot">' + (s.potential_days != null ? '+' + Number(s.potential_days).toLocaleString() + ' ' + x.days : '') + '</div>' +
+      '</div>';
+    }).join('');
+    h.innerHTML = '<div class="le-label">' + x.profile_history + '</div>' +
+      (scores.length >= 2 ? '<div class="spark-wrap"><div class="muted" style="font-size:12px;margin-bottom:4px">' + x.profile_chart + '</div>' + sparkline(scores) + '</div>' : '') +
+      '<div class="hist-list">' + rows + '</div>';
+  }
+
   /* ============ boot ============ */
   function boot() {
     renderStatic();
@@ -464,6 +564,14 @@
     document.querySelectorAll('[data-start]').forEach(function (b) { b.onclick = startAssess; });
     document.querySelectorAll('[data-learn]').forEach(function (b) { b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); showLearn(); }; });
     document.querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); show('home'); }; });
+    window.addEventListener('adddays-open-profile', showProfile);
+    if (window.ADDAUTH) {
+      window.ADDAUTH.subscribe(function () {
+        var v = currentView();
+        if (v === 'results' && state.last) renderResults(state.last, true);
+        else if (v === 'profile') renderProfile();
+      });
+    }
     // restore previous answers if present
     try {
       var prev = JSON.parse(localStorage.getItem('adddays_last') || 'null');
