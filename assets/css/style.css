@@ -47,12 +47,14 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- top bar ---------- */
 .topbar {
-  position: sticky; top: 0; z-index: 30;
+  position: sticky; top: 10px; z-index: 30;
+  max-width: 1060px; margin: 10px auto 0;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 22px;
-  background: rgba(255, 255, 255, .82);
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, .9);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(13, 60, 58, .12);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--teal-deep); letter-spacing: -.02em; }
 .brand .logo {
@@ -334,8 +336,8 @@ select.sel:focus { outline: 0; border-color: var(--teal); box-shadow: 0 0 0 3px 
 
 /* topbar nav */
 .brand[data-home] { cursor: pointer; }
-.brand-logo { height: 28px; width: auto; display: block; }
-@media (max-width: 560px) { .brand-logo { height: 23px; } }
+.brand-logo { height: 36px; width: auto; display: block; }
+@media (max-width: 560px) { .brand-logo { height: 30px; } }
 .topbar-right { display: flex; align-items: center; gap: 18px; }
 .topnav { display: flex; gap: 6px; }
 .topnav a { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink-soft); padding: 7px 12px; border-radius: 9px; text-decoration: none; transition: all .12s; }
