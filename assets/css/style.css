@@ -47,14 +47,12 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- top bar ---------- */
 .topbar {
-  position: sticky; top: 10px; z-index: 30;
-  max-width: 1060px; margin: 10px auto 0;
+  position: sticky; top: 0; z-index: 30;
+  max-width: 1060px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 20px;
-  background: rgba(255, 255, 255, .9);
+  padding: 14px 22px;
+  background: rgba(255, 255, 255, .82);
   backdrop-filter: blur(10px);
-  border: 1px solid var(--line); border-radius: 16px;
-  box-shadow: 0 8px 26px rgba(13, 60, 58, .12);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--teal-deep); letter-spacing: -.02em; }
 .brand .logo {
