@@ -77,7 +77,8 @@
   <!-- ===================== HOME ===================== -->
   <main id="home">
     <section class="hero">
-      <div class="wrap">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
         <span class="pill">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
           <span data-i="brand_tag">คะแนนสุขภาพและอายุยืน</span>
@@ -97,6 +98,44 @@
         <div class="time">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span data-i="hero_time"></span>
+        </div>
+        </div><!-- /hero-copy -->
+
+        <div class="hero-demo" aria-hidden="true">
+          <div class="demo-tag" data-i="demo_label">ตัวอย่างผลลัพธ์</div>
+          <svg class="demo-gauge" width="200" height="128" viewBox="0 0 200 128">
+            <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/>
+            <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#34d399" stroke-width="16" stroke-linecap="round" stroke-dasharray="186 252"/>
+            <text x="100" y="98" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">74</text>
+            <text x="100" y="120" text-anchor="middle" font-size="13" fill="#9fd8cc">/ 100</text>
+          </svg>
+          <div class="demo-score-label">Longevity Score</div>
+          <div class="demo-pot"><span class="demo-pot-num">+1,460</span> <small data-i="days">วัน</small></div>
+          <div class="demo-pot-label" data-i="demo_pot_label">ศักยภาพที่ยังเพิ่มได้</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 steps -->
+    <section class="steps">
+      <div class="wrap">
+        <h2 class="sec-h" data-i="steps_head">ใช้งานง่ายใน 3 ขั้นตอน</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-no">1</div>
+            <div class="step-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-5.3-8.2"/></svg></div>
+            <h3 data-i="step1_t"></h3><p data-i="step1_d"></p>
+          </div>
+          <div class="step-card">
+            <div class="step-no">2</div>
+            <div class="step-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 9 9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3 data-i="step2_t"></h3><p data-i="step2_d"></p>
+          </div>
+          <div class="step-card">
+            <div class="step-no">3</div>
+            <div class="step-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div>
+            <h3 data-i="step3_t"></h3><p data-i="step3_d"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -122,6 +161,42 @@
             <h3 data-i="p_prev">ตรวจสุขภาพ & ป้องกัน</h3><p data-i="p_prev_d"></p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- how to add days — levers preview -->
+    <section class="levers-preview">
+      <div class="wrap">
+        <h2 class="sec-h" data-i="levers_head">แล้วเพิ่มวันให้ชีวิตได้ยังไง?</h2>
+        <p class="sec-sub" data-i="levers_sub"></p>
+        <div class="lever-stats" id="home-levers"></div>
+        <div class="levers-more">
+          <button class="btn dark" data-learn>
+            <span data-i="levers_all">ดูหลักการทั้งหมด</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- credibility -->
+    <section class="cred">
+      <div class="wrap">
+        <h2 data-i="cred_head">สร้างบนงานวิจัยจริง ไม่ใช่การเดา</h2>
+        <p data-i="cred_sub"></p>
+        <div class="cred-sources">Life&#8217;s Essential 8 · Fadnes 2022 · Moore 2012 · Jha 2013 · PSC 2009 · ERFC 2011 · Li 2018</div>
+      </div>
+    </section>
+
+    <!-- final CTA -->
+    <section class="cta-band">
+      <div class="wrap">
+        <h2 data-i="cta_head">พร้อมรู้ตัวเลขของคุณหรือยัง?</h2>
+        <p data-i="cta_sub"></p>
+        <button class="btn" data-start>
+          <span data-i="cta_btn">เริ่มประเมินเลย</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </div>
     </section>
   </main>

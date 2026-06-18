@@ -23,6 +23,7 @@
     localStorage.setItem('adddays_lang', l);
     document.documentElement.lang = l;
     renderStatic();
+    renderHome();
     $('#lang-th').classList.toggle('on', l === 'th');
     $('#lang-en').classList.toggle('on', l === 'en');
     var view = currentView();
@@ -397,9 +398,32 @@
     $('#learn-body').querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function () { show('home'); }; });
   }
 
+  /* ============ home landing — levers preview ============ */
+  var HOME_LEVERS = [
+    { num: '~10', unit: { th: 'ปี', en: 'yrs' }, label: { th: 'เลิกบุหรี่', en: 'Quit smoking' }, src: 'Jha 2013', icon: 'shield' },
+    { num: '~8', unit: { th: 'ปี', en: 'yrs' }, label: { th: 'อาหารยืดอายุ', en: 'Longevity diet' }, src: 'Fadnes 2022', icon: 'leaf' },
+    { num: '8–10', unit: { th: 'ปี', en: 'yrs' }, label: { th: 'คุมน้ำหนัก', en: 'Healthy weight' }, src: 'PSC 2009', icon: 'heart' },
+    { num: '+4.5', unit: { th: 'ปี', en: 'yrs' }, label: { th: 'ออกกำลังกาย', en: 'Exercise' }, src: 'Moore 2012', icon: 'activity' },
+    { num: '~6', unit: { th: 'ปี', en: 'yrs' }, label: { th: 'คุมเบาหวาน', en: 'Control diabetes' }, src: 'ERFC 2011', icon: 'pulse' },
+    { num: '≈', unit: { th: 'เลิกบุหรี่', en: 'quitting' }, label: { th: 'ความสัมพันธ์ที่ดี', en: 'Strong relationships' }, src: 'Holt-Lunstad', icon: 'smile' }
+  ];
+  function renderHome() {
+    var box = $('#home-levers');
+    if (!box) return;
+    box.innerHTML = HOME_LEVERS.map(function (l) {
+      return '<div class="lever-stat">' +
+        '<div class="ls-ic">' + ICON(l.icon, 20) + '</div>' +
+        '<div class="ls-num">' + l.num + ' <span>' + t(l.unit) + '</span></div>' +
+        '<div class="ls-label">' + t(l.label) + '</div>' +
+        '<div class="ls-src">' + l.src + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
   /* ============ boot ============ */
   function boot() {
     renderStatic();
+    renderHome();
     $('#lang-th').onclick = function () { setLang('th'); };
     $('#lang-en').onclick = function () { setLang('en'); };
     $('#lang-th').classList.toggle('on', window.APP_LANG === 'th');
