@@ -1,0 +1,21 @@
+# AddDays — adddays.com
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & answer engines
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://adddays.com/sitemap.xml

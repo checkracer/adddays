@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AddDays — Longevity Score | เพิ่มวันให้ชีวิต</title>
+  <meta name="description" content="ประเมินสุขภาพ 360° จากงานวิจัยจริง รับ Longevity Score อายุขัยโดยประมาณ และแผนปรับพฤติกรรมที่บอกว่าจะยืดอายุได้กี่วัน · A 360° evidence-based longevity check that shows how many days you can add.">
+  <link rel="canonical" href="https://adddays.com/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f3d3a">
+  <meta name="author" content="AddDays">
+  <meta name="keywords" content="longevity score, life expectancy, healthspan, อายุยืน, สุขภาพ, Life's Essential 8, evidence-based health">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AddDays">
+  <meta property="og:title" content="AddDays — Longevity Score | เพิ่มวันให้ชีวิต">
+  <meta property="og:description" content="ประเมินสุขภาพ 360° จากงานวิจัยจริง — รู้ Longevity Score, อายุขัยโดยประมาณ และแผนที่บอกว่าแต่ละพฤติกรรมยืดอายุได้กี่วัน">
+  <meta property="og:url" content="https://adddays.com/">
+  <meta property="og:image" content="https://adddays.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AddDays — Longevity Score">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AddDays — Longevity Score">
+  <meta name="twitter:description" content="A 360° evidence-based longevity check that shows how many days each habit can add.">
+  <meta name="twitter:image" content="https://adddays.com/assets/og-image.png">
+
+  <!-- structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AddDays",
+    "alternateName": "AddDays — Longevity Score",
+    "url": "https://adddays.com/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript.",
+    "inLanguage": ["th", "en"],
+    "isAccessibleForFree": true,
+    "description": "An evidence-based Longevity Score web app: assess your health across exercise, nutrition, body vitals, sleep, mind & prevention, get an estimated lifespan, and see how many days each behaviour change could add. Built on Life's Essential 8 and peer-reviewed studies (Fadnes 2022, Moore 2012, Jha 2013, Li 2018).",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "AddDays", "url": "https://adddays.com/" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- top bar -->
+  <header class="topbar">
+    <div class="brand" data-home role="button" tabindex="0" aria-label="AddDays — หน้าแรก">
+      <img class="brand-logo" src="assets/img/adddays-logo.svg" alt="AddDays" width="94" height="28">
+    </div>
+    <div class="topbar-right">
+      <nav class="topnav">
+        <a data-home data-i="nav_home">หน้าแรก</a>
+        <a data-learn data-i="nav_why">หลักการ</a>
+      </nav>
+      <div class="lang-toggle">
+        <button id="lang-th">ไทย</button>
+        <button id="lang-en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HOME ===================== -->
+  <main id="home">
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
+          <span data-i="brand_tag">คะแนนสุขภาพและอายุยืน</span>
+        </span>
+        <h1 data-i="hero_title">รู้คะแนนอายุยืนของคุณ<br>แล้วเพิ่มมันได้ทีละวัน</h1>
+        <p class="sub" data-i="hero_sub"></p>
+        <div class="hero-cta">
+          <button class="btn" data-start>
+            <span data-i="hero_cta">เริ่มประเมินฟรี</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn ghost" data-learn>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span data-i="hero_secondary">วิธีเพิ่มวันให้ชีวิต</span>
+          </button>
+        </div>
+        <div class="time">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-i="hero_time"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <div class="wrap">
+        <h2 data-i="pillars_head">ประเมินครบทุกมิติของการมีอายุยืน</h2>
+        <div class="pgrid">
+          <div class="pcard">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+            <h3 data-i="p_move">การออกกำลังกาย</h3><p data-i="p_move_d"></p>
+          </div>
+          <div class="pcard">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 11-4 16-9 16Z"/><path d="M9 17c3-4 6-6 9-7"/></svg></div>
+            <h3 data-i="p_nut">โภชนาการ</h3><p data-i="p_nut_d"></p>
+          </div>
+          <div class="pcard">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+            <h3 data-i="p_mind">จิตใจ & สังคม</h3><p data-i="p_mind_d"></p>
+          </div>
+          <div class="pcard">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3 data-i="p_prev">ตรวจสุขภาพ & ป้องกัน</h3><p data-i="p_prev_d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== ASSESSMENT ===================== -->
+  <section id="assess" class="assess hidden">
+    <div class="wrap">
+      <div class="assess-card" id="assess-card"></div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section id="results" class="results hidden">
+    <div class="wrap" id="results-body"></div>
+  </section>
+
+  <!-- ===================== LEARN / HOW IT WORKS ===================== -->
+  <section id="learn" class="learn-page hidden">
+    <div class="wrap" id="learn-body"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a data-home data-i="nav_home">หน้าแรก</a>
+        <a data-learn data-i="nav_why">หลักการ</a>
+      </div>
+      <div data-i="footer"></div>
+      <div style="margin-top:6px">AddDays · © 2026</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

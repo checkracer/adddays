@@ -1,0 +1,419 @@
+/* ADDDAYS — UI controller: wizard, charts, results. Vanilla, zero-dep. */
+(function () {
+  'use strict';
+
+  var E = window.ADDDAYS, ICON = window.ICON;
+  window.APP_LANG = localStorage.getItem('adddays_lang') || 'th';
+
+  var state = { answers: {}, step: 0, last: null };
+
+  function L() { return window.I18N[window.APP_LANG]; }
+  function t(o) { return E.t(o); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+
+  /* seed defaults */
+  E.SECTIONS.forEach(function (s) {
+    s.fields.forEach(function (f) { if (state.answers[f.id] == null && f.default != null) state.answers[f.id] = f.default; });
+  });
+
+  /* ============ language ============ */
+  function setLang(l) {
+    window.APP_LANG = l;
+    localStorage.setItem('adddays_lang', l);
+    document.documentElement.lang = l;
+    renderStatic();
+    $('#lang-th').classList.toggle('on', l === 'th');
+    $('#lang-en').classList.toggle('on', l === 'en');
+    var view = currentView();
+    if (view === 'assess') renderStep();
+    else if (view === 'results' && state.last) renderResults(state.last, true);
+    else if (view === 'learn') renderLearn();
+  }
+  function currentView() {
+    if (!$('#results').classList.contains('hidden')) return 'results';
+    if (!$('#assess').classList.contains('hidden')) return 'assess';
+    if (!$('#learn').classList.contains('hidden')) return 'learn';
+    return 'home';
+  }
+
+  /* ============ static UI text ============ */
+  function renderStatic() {
+    var x = L();
+    document.querySelectorAll('[data-i]').forEach(function (n) {
+      var k = n.getAttribute('data-i');
+      if (x[k] != null) n.innerHTML = x[k];
+    });
+  }
+
+  /* ============ navigation between views ============ */
+  function show(view) {
+    ['home', 'assess', 'results', 'learn'].forEach(function (v) {
+      $('#' + v).classList.toggle('hidden', v !== view);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startAssess() { state.step = 0; show('assess'); renderStep(); }
+  function showLearn() { show('learn'); renderLearn(); }
+
+  /* ============ wizard ============ */
+  function renderStep() {
+    var s = E.SECTIONS[state.step];
+    var total = E.SECTIONS.length;
+    var x = L();
+    var pct = Math.round(((state.step) / total) * 100);
+
+    var html = '' +
+      '<div class="progress"><span style="width:' + (pct + 100 / total) + '%"></span></div>' +
+      '<div class="assess-body">' +
+        '<div class="step-meta">' + x.step + ' ' + (state.step + 1) + ' ' + x.of + ' ' + total + '</div>' +
+        '<h2><span class="ic">' + ICON(s.icon, 26) + '</span>' + t(s.title) + '</h2>' +
+        '<p class="assess-desc">' + t(s.desc) + '</p>' +
+        '<div class="fields"></div>' +
+        '<div class="wizard-nav">' +
+          (state.step > 0
+            ? '<button class="btn plain" id="w-back">' + ICON('arrowLeft', 18) + ' ' + x.back + '</button>'
+            : '<span></span>') +
+          '<button class="btn dark" id="w-next">' +
+            (state.step === total - 1 ? x.seeresult + ' ' + ICON('spark', 18) : x.next + ' ' + ICON('arrowRight', 18)) +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    var card = $('#assess-card');
+    card.innerHTML = html;
+    var box = $('.fields', card);
+    s.fields.forEach(function (f) { box.appendChild(renderField(f)); });
+
+    if (state.step > 0) $('#w-back').onclick = function () { state.step--; renderStep(); };
+    $('#w-next').onclick = function () {
+      if (state.step === total - 1) { compute(); }
+      else { state.step++; renderStep(); }
+    };
+  }
+
+  function renderField(f) {
+    var wrap = el('<div class="field"></div>');
+    var lbl = '<label class="q">' + t(f.label) + '</label>';
+    if (f.help) lbl += '<div class="help">' + t(f.help) + '</div>';
+    wrap.innerHTML = lbl;
+
+    if (f.type === 'number') {
+      var inp = el('<input type="number" min="' + f.min + '" max="' + f.max + '" step="' + (f.step || 1) + '" value="' + (state.answers[f.id] != null ? state.answers[f.id] : '') + '">');
+      inp.oninput = function () { state.answers[f.id] = +inp.value; };
+      wrap.appendChild(inp);
+
+    } else if (f.type === 'slider') {
+      var row = el('<div class="slider-row"></div>');
+      var rng = el('<input type="range" min="' + f.min + '" max="' + f.max + '" step="' + (f.step || 1) + '" value="' + (state.answers[f.id] != null ? state.answers[f.id] : f.default) + '">');
+      var out = el('<div class="slider-val"></div>');
+      function paint() { out.innerHTML = rng.value + ' <small>' + (f.unit ? t(f.unit) : '') + '</small>'; }
+      rng.oninput = function () { state.answers[f.id] = +rng.value; paint(); };
+      paint();
+      row.appendChild(rng); row.appendChild(out);
+      wrap.appendChild(row);
+
+    } else if (f.type === 'segmented') {
+      var seg = el('<div class="seg"></div>');
+      f.options.forEach(function (o) {
+        var b = el('<button>' + t(o.label) + '</button>');
+        if (state.answers[f.id] === o.v) b.classList.add('on');
+        b.onclick = function () {
+          state.answers[f.id] = o.v;
+          seg.querySelectorAll('button').forEach(function (n) { n.classList.remove('on'); });
+          b.classList.add('on');
+        };
+        seg.appendChild(b);
+      });
+      wrap.appendChild(seg);
+
+    } else if (f.type === 'select') {
+      var sel = el('<select class="sel"></select>');
+      f.options.forEach(function (o) {
+        var op = el('<option value="' + o.v + '">' + t(o.label) + '</option>');
+        if (state.answers[f.id] === o.v) op.selected = true;
+        sel.appendChild(op);
+      });
+      sel.onchange = function () { state.answers[f.id] = sel.value; };
+      wrap.appendChild(sel);
+    }
+    return wrap;
+  }
+
+  /* ============ compute & results ============ */
+  function compute() {
+    var r = E.score(state.answers);
+    state.last = r;
+    try { localStorage.setItem('adddays_last', JSON.stringify(state.answers)); } catch (e) {}
+    show('results');
+    renderResults(r);
+  }
+
+  function renderResults(r, keepScroll) {
+    var x = L();
+    var c = $('#results-body');
+    var up = r.deltaCurrentYears >= 0;
+
+    var html = '' +
+      '<div class="section-head">' +
+        '<h2>' + x.result_head + '</h2>' +
+      '</div>' +
+
+      '<div class="result-top">' +
+        '<div class="card gauge-card">' +
+          gaugeSVG(r.score, r.tier.color) +
+          '<div class="score-label">' + x.score_label + '</div>' +
+          '<div class="tier" style="color:' + r.tier.color + '">' + t(r.tier.label) + '</div>' +
+        '</div>' +
+
+        '<div class="card le-card">' +
+          '<div>' +
+            '<div class="le-label">' + x.le_label + '</div>' +
+            '<div class="le-main"><span class="big">' + r.adjustedLE + '</span><span class="unit">' + x.years + '</span></div>' +
+          '</div>' +
+          '<div class="delta-badge ' + (up ? 'up' : 'down') + '">' +
+            ICON(up ? 'trend' : 'pulse', 16) + ' ' +
+            (up ? '+' : '') + r.deltaCurrentYears + ' ' + x.years + ' · ' +
+            (up ? x.vs_avg_plus : x.vs_avg_minus) +
+          '</div>' +
+          '<div class="le-stats">' +
+            '<div class="le-stat"><div class="n">' + r.age + '</div><div class="l">' + x.your_age + '</div></div>' +
+            '<div class="le-stat"><div class="n">~' + r.yearsLeft + '</div><div class="l">' + x.yearsleft + ' ' + x.years + '</div></div>' +
+            '<div class="le-stat"><div class="n">' + r.bmi + '</div><div class="l">' + x.bmi + '</div></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      (r.totalPotentialDays > 5 ?
+      '<div class="potential">' +
+        '<div class="txt"><h3>' + ICON('spark', 18) + ' ' + x.potential_head + '</h3><p>' + x.potential_sub + '</p></div>' +
+        '<div class="num"><div class="big">+' + r.totalPotentialDays.toLocaleString() + ' <span style="font-size:20px">' + x.days + '</span></div>' +
+          '<div class="small">≈ ' + r.totalPotentialYears + ' ' + x.years + '</div></div>' +
+      '</div>' : '') +
+
+      '<div class="card breakdown-card" style="margin-top:22px">' +
+        '<div class="le-label" style="margin-bottom:6px">' + x.breakdown + '</div>' +
+        '<div class="breakdown">' +
+          '<div class="radar-wrap">' + radarSVG(r.pillars) + '</div>' +
+          '<div class="bars">' + barsHTML(r.pillars) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="recs">' +
+        '<div class="section-head" style="text-align:left">' +
+          '<h2 style="text-align:left;font-size:24px">' + x.recs_head + '</h2>' +
+          '<p style="margin:2px 0 0">' + x.recs_sub + '</p>' +
+        '</div>' +
+        (r.recommendations.length ? '<div class="rec-list">' + recsHTML(r.recommendations) + '</div>'
+          : '<div class="allgood">' + ICON('check', 20) + ' ' + x.allgood + '</div>') +
+      '</div>' +
+
+      '<details class="method card">' +
+        '<summary>' + ICON('info', 18) + ' ' + x.method + '</summary>' +
+        methodHTML() +
+      '</details>' +
+
+      '<div class="disclaimer">' + ICON('info', 18) + '<span>' + x.disclaimer + '</span></div>' +
+
+      '<div class="result-actions">' +
+        '<button class="btn dark" id="r-again">' + ICON('refresh', 18) + ' ' + x.again + '</button>' +
+        '<button class="btn secondary" id="r-print">' + ICON('print', 18) + ' ' + x.print + '</button>' +
+      '</div>';
+
+    c.innerHTML = html;
+    $('#r-again').onclick = function () { startAssess(); };
+    $('#r-print').onclick = function () { window.print(); };
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---- gauge (semicircle) ---- */
+  function gaugeSVG(score, color) {
+    var r = 80, cx = 100, cy = 105, circ = Math.PI * r;
+    var frac = Math.max(0, Math.min(1, score / 100));
+    var dash = circ * frac;
+    return '' +
+      '<svg width="200" height="128" viewBox="0 0 200 128">' +
+        '<path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#e8f2ef" stroke-width="16" stroke-linecap="round"/>' +
+        '<path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="' + color + '" stroke-width="16" stroke-linecap="round" ' +
+          'stroke-dasharray="' + dash + ' ' + circ + '" style="transition:stroke-dasharray .8s ease"/>' +
+        '<text x="100" y="98" text-anchor="middle" font-size="44" font-weight="800" fill="#0f3d3a">' + score + '</text>' +
+        '<text x="100" y="120" text-anchor="middle" font-size="13" fill="#8197a0">/ 100</text>' +
+      '</svg>';
+  }
+
+  /* ---- radar (6 axes) ---- */
+  function radarSVG(pillars) {
+    var keys = Object.keys(E.PILLARS);
+    var n = keys.length, cx = 150, cy = 150, R = 110;
+    var rings = '', axes = '', labels = '', pts = [];
+    [0.25, 0.5, 0.75, 1].forEach(function (g) {
+      var d = '';
+      for (var i = 0; i < n; i++) {
+        var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+        var px = cx + Math.cos(a) * R * g, py = cy + Math.sin(a) * R * g;
+        d += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+      }
+      rings += '<path d="' + d + 'Z" fill="none" stroke="#e2eae8" stroke-width="1"/>';
+    });
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      var ex = cx + Math.cos(a) * R, ey = cy + Math.sin(a) * R;
+      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#e2eae8"/>';
+      var sc = pillars[keys[i]].score / 100;
+      var vx = cx + Math.cos(a) * R * sc, vy = cy + Math.sin(a) * R * sc;
+      pts.push(vx.toFixed(1) + ',' + vy.toFixed(1));
+      var lx = cx + Math.cos(a) * (R + 24), ly = cy + Math.sin(a) * (R + 24);
+      var anchor = Math.abs(Math.cos(a)) < 0.3 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+      labels += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="600" fill="#4a6168">' + t(E.PILLARS[keys[i]].label) + '</text>';
+    }
+    return '' +
+      '<svg width="300" height="300" viewBox="0 0 300 300">' +
+        rings + axes +
+        '<polygon points="' + pts.join(' ') + '" fill="rgba(13,148,136,.18)" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>' +
+        labels +
+      '</svg>';
+  }
+
+  function barColor(s) { return s >= 80 ? '#10b981' : s >= 60 ? '#22c55e' : s >= 40 ? '#eab308' : s >= 25 ? '#f97316' : '#ef4444'; }
+  function barsHTML(pillars) {
+    return Object.keys(E.PILLARS).map(function (k) {
+      var p = pillars[k];
+      return '<div class="bar-row">' +
+        '<div class="nm">' + ICON(E.PILLARS[k].icon, 16) + ' ' + t(p.label) + '</div>' +
+        '<div class="track"><span style="width:' + p.score + '%;background:' + barColor(p.score) + '"></span></div>' +
+        '<div class="v">' + p.score + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function recsHTML(recs) {
+    var n = 0;
+    var quant = recs.filter(function (r) { return !r.measure; }).slice(0, 10);
+    var meas = recs.filter(function (r) { return r.measure; });
+    return quant.concat(meas).map(function (r) {
+      var tag = t(E.PILLARS[r.pillar] ? E.PILLARS[r.pillar].label : { th: '', en: '' });
+      if (r.measure) {
+        return '<div class="rec measure">' +
+          '<div class="rank">' + ICON('info', 16) + '</div>' +
+          '<div class="body"><div class="pill-tag">' + tag + '</div><div class="txt">' + t(r.text) + '</div></div>' +
+          '<div class="gain measure-badge">' + ICON('pulse', 15) + '<span>' + L().rec_measure + '</span></div>' +
+        '</div>';
+      }
+      n++;
+      return '<div class="rec">' +
+        '<div class="rank">' + n + '</div>' +
+        '<div class="body"><div class="pill-tag">' + tag + '</div>' +
+          '<div class="txt">' + t(r.text) + '</div></div>' +
+        '<div class="gain"><div class="d"><span class="plus">+</span>' + r.days.toLocaleString() + '</div><div class="u">' + L().rec_unit + '</div></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function methodHTML() {
+    var th = window.APP_LANG === 'th';
+    var intro = th
+      ? '<p class="refs">Longevity Score รวมกรอบ <b>Life’s Essential 8</b> ของ AHA เข้ากับปัจจัยยืดอายุที่มีหลักฐานเชิงประจักษ์ แต่ละด้านให้คะแนน 0–100 ถ่วงน้ำหนักเป็นคะแนนรวม ส่วน “อายุขัยโดยประมาณ” เริ่มจากตารางชีพ แล้วปรับด้วยผลของแต่ละพฤติกรรม (หน่วยเป็น “ปีเทียบกับค่าเฉลี่ยคนวัยเดียวกัน”) ค่าสัมประสิทธิ์ดึงมาจากเปเปอร์หลักด้านล่าง:</p>'
+      : '<p class="refs">The Longevity Score blends the AHA <b>Life’s Essential 8</b> with additional evidence-based longevity factors. Each domain is scored 0–100 and weighted into the total. The estimated lifespan starts from a life table, then adjusts for each behaviour (in years vs the average person your age). Coefficients are drawn from the primary studies below:</p>';
+    var combine = th
+      ? '<p class="refs"><b>การรวมปัจจัย:</b> ผลแต่ละด้าน “ไม่บวกตรงๆ” เพราะปัจจัยทับซ้อนกัน (เช่น การออกกำลังกาย–ความฟิต–การนั่ง, อาหาร–BMI) เราจึงใช้ฟังก์ชันบีบอัด (tanh) ที่จำกัดผลรวมสูงสุดให้อยู่ในกรอบที่งานวิจัยพบจริง — <b>Li et al. 2018 (Circulation)</b>: 5 พฤติกรรมสุขภาพดี ยืดอายุ ~14 ปี (หญิง) / ~12 ปี (ชาย) ที่อายุ 50 ตัวเลข “+วัน” ของแต่ละคำแนะนำคือผลส่วนเพิ่ม (marginal) หากแก้ปัจจัยนั้นเพียงอย่างเดียว</p>'
+      : '<p class="refs"><b>How factors combine:</b> Effects are NOT simply additive — factors overlap (activity–fitness–sitting; diet–BMI), so a tanh compression caps the total within the empirically observed ceiling. <b>Li et al. 2018 (Circulation)</b>: 5 low-risk habits add ~14 yrs (women) / ~12 yrs (men) at age 50. Each recommendation’s “+days” is the marginal effect of fixing that one factor alone.</p>';
+    return intro + '<ul class="refs">' +
+      '<li>Lloyd-Jones et al. 2022 — <i>Life’s Essential 8</i>, Circulation.</li>' +
+      '<li>Moore et al. 2012 — leisure activity → +1.8 / +3.4 / +4.5 yrs (low/recommended/high), PLoS Med.</li>' +
+      '<li>Mandsager et al. 2018 — cardiorespiratory fitness & mortality, JAMA Netw Open.</li>' +
+      '<li>Fadnes et al. 2022 — <i>Food4HealthyLife</i>: optimal vs Western diet ≈ +8 yrs at age 60 (legumes/whole grains/nuts top), PLoS Med.</li>' +
+      '<li>Jha et al. 2013 — smoking shortens life ~10 yrs; quitting recovers most, NEJM.</li>' +
+      '<li>Prospective Studies Collaboration 2009 — BMI mortality nadir 22.5–25; 40–45 ≈ 8–10 yrs lost, Lancet.</li>' +
+      '<li>Global BMI Mortality Collaboration 2016 — HR ≈ 1.31 per 5 kg/m² above 25, Lancet.</li>' +
+      '<li>Lewington et al. 2002 — vascular mortality ~doubles per +20 mmHg systolic, Lancet.</li>' +
+      '<li>Emerging Risk Factors Collaboration 2011 — diabetes HR 1.80; ~6 yrs lost at age 50, NEJM.</li>' +
+      '<li>Cappuccio et al. 2010 — sleep U-shape: short RR 1.12, long RR 1.30, Sleep.</li>' +
+      '<li>GBD Alcohol 2018 — no risk-free level of drinking, Lancet.</li>' +
+      '<li>Holt-Lunstad et al. 2010/2015 — social connection & mortality (≈ smoking-level effect).</li>' +
+      '<li>Alimujiang et al. 2019 — life purpose, lowest vs highest HR 2.43, JAMA Netw Open.</li>' +
+      '<li>Li et al. 2018 — 5 low-risk lifestyle factors & life expectancy, Circulation.</li>' +
+      '</ul>' + combine;
+  }
+
+  /* ============ learn / how it works ============ */
+  var LEARN = {
+    title: { th: 'วิธีเพิ่มวันให้ชีวิต', en: 'How to add days to your life' },
+    intro: { th: 'ทุกคำแนะนำใน AddDays อิงงานวิจัยขนาดใหญ่จริง นี่คือ “lever” ที่พิสูจน์แล้วว่ายืดอายุได้ เรียงจากผลกระทบมากสุด (ตัวเลข ≈ ปีที่ยืดได้เทียบกับกรณีพฤติกรรมแย่)', en: 'Every recommendation in AddDays comes from large real-world studies. These are the proven levers, ranked by impact (numbers ≈ years gained vs the poor-habit case).' },
+    groups: [
+      { head: { th: 'เริ่มจากตัวที่ทรงพลังที่สุด', en: 'Start with the biggest levers' }, items: [
+        { gain: { th: '~10 ปี', en: '~10 yrs' }, icon: 'shield', title: { th: 'ไม่สูบบุหรี่ / เลิกบุหรี่', en: 'Don’t smoke — or quit' }, detail: { th: 'ตัวแปรเดี่ยวที่ทรงพลังที่สุด เลิกก่อนอายุ 40 กู้ความเสี่ยงคืนได้เกือบทั้งหมด', en: 'The single most powerful lever. Quitting before 40 reverses almost all the excess risk.' }, src: 'Jha 2013, NEJM' },
+        { gain: { th: '~8–10 ปี', en: '~8–10 yrs' }, icon: 'heart', title: { th: 'คุมน้ำหนัก (BMI 22–25)', en: 'Keep a healthy weight (BMI 22–25)' }, detail: { th: 'อ้วนระดับรุนแรง (BMI 40+) เสียอายุพอๆ กับการสูบบุหรี่', en: 'Severe obesity (BMI 40+) costs about as many years as smoking.' }, src: 'Prospective Studies Collaboration 2009, Lancet' },
+        { gain: { th: '~6 ปี', en: '~6 yrs' }, icon: 'pulse', title: { th: 'คุมน้ำตาล / เบาหวาน', en: 'Control blood sugar / diabetes' }, detail: { th: 'เบาหวานที่อายุ 50 ทำให้อายุสั้นลงเฉลี่ย ~6 ปี — คุมได้ช่วยได้มาก', en: 'Diabetes at age 50 shortens life ~6 years on average — control helps a lot.' }, src: 'Emerging Risk Factors Collaboration 2011, NEJM' },
+        { gain: { th: '−½ ความเสี่ยง / −20 mmHg', en: '~½ risk per −20 mmHg' }, icon: 'heart', title: { th: 'คุมความดัน < 120/80', en: 'Keep blood pressure under 120/80' }, detail: { th: 'อัตราการตายจากหลอดเลือดเพิ่มราว 2 เท่าทุก 20 mmHg ที่สูงขึ้น', en: 'Vascular mortality roughly doubles for every 20 mmHg higher systolic pressure.' }, src: 'Lewington 2002, Lancet' }
+      ] },
+      { head: { th: 'อาหารแบบยืดอายุ', en: 'A longevity diet' }, items: [
+        { gain: { th: '~8 ปี', en: '~8 yrs' }, icon: 'leaf', title: { th: 'กินแบบ Food4HealthyLife', en: 'Eat the Food4HealthyLife way' }, detail: { th: 'เพิ่ม: ถั่ว/เมล็ดพืช ธัญพืชไม่ขัดสี ปลา ผักผลไม้ · ลด: เนื้อแดง/แปรรูป น้ำหวาน/ของหวาน', en: 'More: legumes, whole grains, nuts, fish, fruit & veg · Less: red/processed meat, sugary drinks & sweets.' }, src: 'Fadnes 2022, PLoS Medicine' }
+      ] },
+      { head: { th: 'ขยับร่างกาย', en: 'Move your body' }, items: [
+        { gain: { th: '+3 ถึง 4.5 ปี', en: '+3 to 4.5 yrs' }, icon: 'activity', title: { th: 'ออกกำลังกายสม่ำเสมอ', en: 'Exercise regularly' }, detail: { th: 'คาร์ดิโอ 150–300+ นาที/สัปดาห์ + เวทเทรนนิ่ง 2–3 วัน + ลดเวลานั่งนาน', en: '150–300+ min/week of cardio + strength training 2–3×/week + less sitting.' }, src: 'Moore 2012, PLoS Med' }
+      ] },
+      { head: { th: 'จิตใจ สังคม และการพักผ่อน', en: 'Mind, connection & rest' }, items: [
+        { gain: { th: 'นอน 7–8 ชม.', en: 'Sleep 7–8 h' }, icon: 'moon', title: { th: 'นอนให้พอและสม่ำเสมอ', en: 'Sleep enough, consistently' }, detail: { th: 'นอนน้อยหรือมากเกินไปเสี่ยงเสียชีวิตทั้งคู่ (U-shape)', en: 'Both short and long sleep raise mortality (U-shaped).' }, src: 'Cappuccio 2010, Sleep' },
+        { gain: { th: '≈ เลิกบุหรี่', en: '≈ quitting smoking' }, icon: 'smile', title: { th: 'ความสัมพันธ์ที่แน่นแฟ้น', en: 'Strong relationships' }, detail: { th: 'ความสัมพันธ์ทางสังคมที่ดีมีผลต่ออายุเทียบเท่าการเลิกบุหรี่', en: 'Good social ties affect longevity on par with quitting smoking.' }, src: 'Holt-Lunstad 2010' },
+        { gain: { th: 'ไร้เป้าหมาย = เสี่ยง 2.4×', en: '2.4× risk if none' }, icon: 'spark', title: { th: 'มีเป้าหมายในชีวิต', en: 'A sense of purpose' }, detail: { th: 'คนที่รู้สึกไร้เป้าหมายมีความเสี่ยงเสียชีวิตสูงกว่า 2.4 เท่า', en: 'People with the least sense of purpose had 2.4× higher mortality.' }, src: 'Alimujiang 2019, JAMA Netw Open' },
+        { gain: { th: 'ยิ่งน้อยยิ่งดี', en: 'Less is better' }, icon: 'leaf', title: { th: 'แอลกอฮอล์', en: 'Alcohol' }, detail: { th: 'งานวิจัยล่าสุดชี้ว่าไม่มีระดับการดื่มที่ “ปลอดภัย” อย่างแท้จริง', en: 'The latest evidence finds no truly “safe” level of drinking.' }, src: 'GBD Alcohol 2018, Lancet' },
+        { gain: { th: 'พบเร็ว = รักษาทัน', en: 'Catch it early' }, icon: 'check', title: { th: 'ตรวจสุขภาพประจำปี', en: 'Yearly check-ups' }, detail: { th: 'คัดกรองความดัน น้ำตาล ไขมัน และมะเร็งตามวัย ช่วยพบความเสี่ยงแต่เนิ่นๆ', en: 'Screen BP, glucose, lipids and age-appropriate cancers to catch risks early.' }, src: '—' }
+      ] }
+    ],
+    truths: [
+      { title: { th: 'ผลไม่บวกกันตรงๆ — เพดานจริง ~12–14 ปี', en: 'Effects don’t simply add — a real ceiling of ~12–14 yrs' }, body: { th: 'ทำทุกอย่างพร้อมกันไม่เท่ากับเอาตัวเลขมาบวกกัน เพราะปัจจัยทับซ้อนกัน งานวิจัยพบว่าการใช้ชีวิตสุขภาพดีครบทุกด้านยืดอายุได้จริงราว 12–14 ปี — AddDays จึงใช้การบีบอัด (compression) ให้ตัวเลขสมจริง', en: 'Doing everything at once is not the sum of the parts — the factors overlap. A full healthy lifestyle realistically adds about 12–14 years, so AddDays compresses the totals to stay honest.' }, src: 'Li 2018, Circulation' },
+      { title: { th: 'ยิ่งเริ่มเร็วยิ่งได้มาก — แต่ได้ผลทุกวัย', en: 'Earlier is better — but it works at every age' }, body: { th: 'ผลตอบแทนสะสมยิ่งเริ่มตอนอายุน้อยยิ่งสูง แต่แม้เริ่มตอนอายุ 60 ก็ยังยืดอายุได้หลายปี ไม่มีคำว่าสายเกินไป', en: 'Benefits compound, so starting young pays most — yet even starting at 60 still adds several years. It is never too late.' }, src: 'Fadnes 2022' }
+    ]
+  };
+
+  function renderLearn() {
+    var x = L(), th = window.APP_LANG === 'th';
+    var html = '<div class="learn-hero"><h1>' + t(LEARN.title) + '</h1><p>' + t(LEARN.intro) + '</p></div>';
+    LEARN.groups.forEach(function (g) {
+      html += '<div class="learn-group"><h2>' + t(g.head) + '</h2><div class="lever-grid">';
+      g.items.forEach(function (it) {
+        html += '<div class="lever">' +
+          '<div class="lever-top"><span class="lever-ic">' + ICON(it.icon, 20) + '</span><span class="lever-gain">' + t(it.gain) + '</span></div>' +
+          '<h3>' + t(it.title) + '</h3><p>' + t(it.detail) + '</p>' +
+          (it.src && it.src !== '—' ? '<div class="lever-src">' + it.src + '</div>' : '') +
+        '</div>';
+      });
+      html += '</div></div>';
+    });
+    html += '<div class="truths">';
+    LEARN.truths.forEach(function (tr) {
+      html += '<div class="truth">' + ICON('info', 22) + '<div><h3>' + t(tr.title) + '</h3><p>' + t(tr.body) + '</p><div class="lever-src">' + tr.src + '</div></div></div>';
+    });
+    html += '</div>';
+    html += '<div class="learn-cta">' +
+      '<button class="btn dark" data-start>' + (th ? 'รู้ตัวเลขของฉัน' : 'See my number') + ' ' + ICON('arrowRight', 18) + '</button>' +
+      '<button class="btn plain" data-home>' + (th ? 'กลับหน้าแรก' : 'Back home') + '</button>' +
+    '</div>' +
+    '<div class="disclaimer">' + ICON('info', 18) + '<span>' + x.disclaimer + '</span></div>';
+    $('#learn-body').innerHTML = html;
+    // wire the buttons rendered inside (data-start / data-home)
+    $('#learn-body').querySelectorAll('[data-start]').forEach(function (b) { b.onclick = startAssess; });
+    $('#learn-body').querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function () { show('home'); }; });
+  }
+
+  /* ============ boot ============ */
+  function boot() {
+    renderStatic();
+    $('#lang-th').onclick = function () { setLang('th'); };
+    $('#lang-en').onclick = function () { setLang('en'); };
+    $('#lang-th').classList.toggle('on', window.APP_LANG === 'th');
+    $('#lang-en').classList.toggle('on', window.APP_LANG === 'en');
+    document.documentElement.lang = window.APP_LANG;
+    document.querySelectorAll('[data-start]').forEach(function (b) { b.onclick = startAssess; });
+    document.querySelectorAll('[data-learn]').forEach(function (b) { b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); showLearn(); }; });
+    document.querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); show('home'); }; });
+    // restore previous answers if present
+    try {
+      var prev = JSON.parse(localStorage.getItem('adddays_last') || 'null');
+      if (prev) Object.keys(prev).forEach(function (k) { state.answers[k] = prev[k]; });
+    } catch (e) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+})();
