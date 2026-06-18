@@ -506,6 +506,7 @@
     var Y = 365.25 * 86400000;
     function tick() {
       var rem = deathTs - Date.now(); if (rem < 0) rem = 0;
+      var totalDays = Math.floor(rem / 86400000);
       var y = Math.floor(rem / Y); rem -= y * Y;
       var d = Math.floor(rem / 86400000); rem -= d * 86400000;
       var h = Math.floor(rem / 3600000); rem -= h * 3600000;
@@ -513,6 +514,7 @@
       var sec = Math.floor(rem / 1000);
       var set = function (id, v) { var el = $('#' + id); if (el) el.textContent = v; };
       set('cd-y', y); set('cd-d', d); set('cd-h', pad2(h)); set('cd-m', pad2(m)); set('cd-s', pad2(sec));
+      set('cd-total', totalDays.toLocaleString());
     }
     tick(); cdTimer = setInterval(tick, 1000);
   }
@@ -542,6 +544,7 @@
         '<div class="cd-timer">' +
           cdUnit('cd-y', x.cd_yr) + cdUnit('cd-d', x.cd_day) + cdUnit('cd-h', x.cd_hr) + cdUnit('cd-m', x.cd_min) + cdUnit('cd-s', x.cd_sec) +
         '</div>' +
+        '<div class="cd-total">≈ <b id="cd-total">--</b> ' + x.cd_total_suffix + '</div>' +
         '<div class="cd-sub" id="cd-sub">' + x.cd_sub + '</div>' +
       '</div>' +
       '<div class="dash-stats" id="dash-stats"></div>' +
@@ -584,6 +587,12 @@
     }
     var latest = scores[scores.length - 1];
     startCountdown(deathTsFrom(latest));
+    var sub = $('#cd-sub');
+    if (sub) {
+      var pot = Number(latest.potential_days || 0);
+      sub.innerHTML = x.cd_motivate + (pot > 0 ? ' — ' + x.cd_gain + ' <b>+' + pot.toLocaleString() + ' ' + x.days + '</b> <button class="cd-cta" type="button" data-learn>' + x.cd_cta + ' ' + ICON('arrowRight', 15) + '</button>' : '');
+      sub.querySelectorAll('[data-learn]').forEach(function (b) { b.onclick = function () { showLearn(); }; });
+    }
     var ds2 = $('#dash-stats');
     if (ds2) ds2.innerHTML =
       statCard(barColor(latest.score), latest.score, x.dash_score) +
