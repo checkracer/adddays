@@ -1,273 +1,280 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AddDays — Longevity Score | เพิ่มวันให้ชีวิต</title>
-  <meta name="description" content="ประเมินสุขภาพ 360° จากงานวิจัยจริง รับ Longevity Score อายุขัยโดยประมาณ และแผนปรับพฤติกรรมที่บอกว่าจะยืดอายุได้กี่วัน · A 360° evidence-based longevity check that shows how many days you can add.">
-  <link rel="canonical" href="https://adddays.com/">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0f3d3a">
-  <meta name="author" content="AddDays">
-  <meta name="keywords" content="longevity score, life expectancy, healthspan, อายุยืน, สุขภาพ, Life's Essential 8, evidence-based health">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AddDays">
-  <meta property="og:title" content="AddDays — Longevity Score | เพิ่มวันให้ชีวิต">
-  <meta property="og:description" content="ประเมินสุขภาพ 360° จากงานวิจัยจริง — รู้ Longevity Score, อายุขัยโดยประมาณ และแผนที่บอกว่าแต่ละพฤติกรรมยืดอายุได้กี่วัน">
-  <meta property="og:url" content="https://adddays.com/">
-  <meta property="og:image" content="https://adddays.com/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AddDays — Longevity Score">
-  <meta property="og:locale" content="th_TH">
-  <meta property="og:locale:alternate" content="en_US">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AddDays — Longevity Score">
-  <meta name="twitter:description" content="A 360° evidence-based longevity check that shows how many days each habit can add.">
-  <meta name="twitter:image" content="https://adddays.com/assets/og-image.png">
-
-  <!-- structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AddDays",
-    "alternateName": "AddDays — Longevity Score",
-    "url": "https://adddays.com/",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "Web",
-    "browserRequirements": "Requires JavaScript.",
-    "inLanguage": ["th", "en"],
-    "isAccessibleForFree": true,
-    "description": "An evidence-based Longevity Score web app: assess your health across exercise, nutrition, body vitals, sleep, mind & prevention, get an estimated lifespan, and see how many days each behaviour change could add. Built on Life's Essential 8 and peer-reviewed studies (Fadnes 2022, Moore 2012, Jha 2013, Li 2018).",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "AddDays", "url": "https://adddays.com/" }
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20260618j">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AddDays — แอปเพิ่มวันชีวิต | Longevity app</title>
+<meta name="description" content="AddDays คือแอปเพิ่มวันชีวิต — รู้คะแนนอายุยืนของคุณจากงานวิจัยจริง ลงมือทำ สะสมแต้มสุขภาพ เลื่อนระดับ แลกรางวัล แล้วเพิ่มวันให้ชีวิตได้ทีละวัน">
+<meta name="theme-color" content="#0d9488">
+<meta property="og:title" content="AddDays — แอปเพิ่มวันชีวิต">
+<meta property="og:description" content="รู้เวลาที่เหลือของคุณ แล้วต่อเวลาไปทีละวัน — แอปสุขภาพที่อิงงานวิจัยจริง">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AddDays">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --teal:#0d9488; --teal-deep:#0a332b; --ink:#16302b; --soft:#5b7c77; --line:#e4ece9; --bg:#f7faf9; --mint:#e9f6f3;
+    --spark:#f59e0b; --glow:#14b8a6; --vital:#0d9488; --radiant:#7c3aed; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Noto Sans Thai','Inter',system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a{ color:inherit; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 22px; }
+  .icon{ width:24px; height:24px; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:12px; padding:13px 22px; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; transition:transform .12s, box-shadow .12s; }
+  .btn:active{ transform:translateY(1px); }
+  .btn-primary{ background:var(--teal); color:#fff; box-shadow:0 8px 22px rgba(13,148,136,.28); }
+  .btn-primary:hover{ box-shadow:0 12px 28px rgba(13,148,136,.36); }
+  .btn-ghost{ background:#fff; color:var(--teal-deep); border:1px solid var(--line); }
+  .btn-light{ background:#fff; color:var(--teal-deep); }
+  /* nav */
+  header.nav{ position:sticky; top:0; z-index:30; background:rgba(247,250,249,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-in{ display:flex; align-items:center; justify-content:space-between; height:62px; }
+  .brand{ display:flex; align-items:center; }
+  .brand img{ height:35px; display:block; }
+  .btn-outline-light{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.42); }
+  .btn-outline-light:hover{ background:rgba(255,255,255,.12); }
+  .nav-cta{ display:flex; align-items:center; gap:10px; }
+  .nav-links{ display:flex; gap:4px; }
+  .nav-links a{ text-decoration:none; color:var(--soft); font-weight:600; font-size:14px; padding:7px 12px; border-radius:9px; }
+  .nav-links a:hover{ color:var(--teal-deep); background:var(--mint); }
+  @media(max-width:760px){ .nav-links{ display:none; } }
+  /* hero */
+  .hero{ background:radial-gradient(1100px 480px at 78% -20%, rgba(45,212,191,.30), transparent), linear-gradient(155deg,#072a23 0%,#0a3a31 50%,#0d6b5f 130%); color:#fff; padding:60px 0 44px; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center; }
+  @media(max-width:860px){ .hero-grid{ grid-template-columns:1fr; } }
+  .pill{ display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.14); color:#aef0e4; font-weight:700; font-size:13px; border-radius:999px; padding:6px 14px; }
+  .hero h1{ font-size:46px; line-height:1.12; margin:16px 0 10px; color:#fff; letter-spacing:-.5px; }
+  .hero h1 .hl{ color:#5eead4; }
+  .hero .sub{ font-size:18px; color:rgba(255,255,255,.9); max-width:520px; }
+  .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  .trust{ display:flex; align-items:center; gap:8px; color:rgba(255,255,255,.82); font-size:13px; margin-top:18px; }
+  /* mode picker */
+  .mode-pick{ margin-top:22px; }
+  .mode-pick-lab{ display:block; font-size:12.5px; color:rgba(255,255,255,.75); margin-bottom:7px; }
+  .mode-seg{ display:inline-flex; gap:6px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:5px; }
+  .mode-seg button{ border:0; background:transparent; color:rgba(255,255,255,.82); border-radius:10px; padding:9px 16px; cursor:pointer; font:inherit; text-align:left; line-height:1.15; transition:all .15s; }
+  .mode-seg button b{ display:block; font-size:14px; }
+  .mode-seg button small{ font-size:11px; opacity:.8; }
+  .mode-seg button.on{ background:#fff; color:var(--teal-deep); }
+  @media(max-width:440px){ .mode-seg{ display:flex; } .mode-seg button{ flex:1; } }
+  @media(max-width:560px){ .hero h1{ font-size:34px; } }
+  /* hero mock */
+  .mock{ background:#fff; border:1px solid var(--line); border-radius:24px; box-shadow:0 30px 60px rgba(10,51,42,.10); padding:24px; }
+  .mock-top{ display:flex; align-items:center; justify-content:space-between; }
+  .mock-tier{ display:inline-flex; align-items:center; gap:7px; background:linear-gradient(135deg,#0a332b,var(--teal)); color:#fff; border-radius:11px; padding:7px 13px; font-weight:700; font-size:13px; }
+  .gauge{ display:block; margin:6px auto 0; }
+  .mock-le{ text-align:center; }
+  .mock-le .big{ font-size:38px; font-weight:800; color:var(--teal-deep); }
+  .mock-le .lab{ color:var(--soft); font-size:13px; }
+  .mock-pot{ margin-top:14px; background:var(--mint); border-radius:14px; padding:13px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .mock-pot .n{ font-size:22px; font-weight:800; color:var(--teal); }
+  .mock-pot .l{ font-size:12.5px; color:#2c5048; }
+  /* sections */
+  section{ padding:46px 0; }
+  .sec-h{ text-align:center; max-width:680px; margin:0 auto 8px; }
+  .sec-h h2{ font-size:30px; color:var(--teal-deep); margin:0 0 6px; }
+  .sec-h p{ color:var(--soft); font-size:16px; margin:0; }
+  /* loop */
+  #how{ background:linear-gradient(180deg,var(--mint),#fff); border-bottom:1px solid var(--line); }
+  .loop{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:26px; }
+  .loop-step{ flex:1; min-width:150px; max-width:200px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 16px; text-align:center; box-shadow:0 8px 22px rgba(10,51,42,.05); }
+  .loop-step .ic{ width:46px; height:46px; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; background:var(--teal-deep); color:#fff; border-radius:13px; }
+  .loop-step .n{ font-size:12px; font-weight:800; color:var(--teal); letter-spacing:1px; }
+  .loop-step h3{ font-size:16px; margin:3px 0 4px; color:var(--teal-deep); }
+  .loop-step p{ font-size:13px; color:var(--soft); margin:0; }
+  /* features */
+  .feat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+  @media(max-width:860px){ .feat-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:560px){ .feat-grid{ grid-template-columns:1fr; } }
+  .feat{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .feat .ic{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:var(--teal-deep); color:#fff; border-radius:12px; margin-bottom:12px; }
+  .feat h3{ font-size:17px; margin:0 0 5px; color:var(--teal-deep); }
+  .feat p{ font-size:14px; color:var(--soft); margin:0; }
+  /* tiers */
+  .tier-band{ background:linear-gradient(135deg,var(--teal-deep),var(--teal)); color:#fff; }
+  .tier-band .sec-h h2{ color:#fff; } .tier-band .sec-h p{ color:rgba(255,255,255,.85); }
+  .tiers{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:26px; }
+  @media(max-width:680px){ .tiers{ grid-template-columns:1fr 1fr; } }
+  .tier{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:20px; text-align:center; }
+  .tier .dot{ width:44px; height:44px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; }
+  .tier h3{ margin:0 0 2px; font-size:18px; }
+  .tier .pts{ font-size:13px; opacity:.85; }
+  /* trust */
+  .trust-band{ display:grid; grid-template-columns:1.2fr 1fr; gap:30px; align-items:center; }
+  @media(max-width:780px){ .trust-band{ grid-template-columns:1fr; } }
+  .src-pills{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .src-pill{ background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:12.5px; color:#2c5048; font-weight:600; }
+  .trust-card{ background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; }
+  .trust-card .stat{ display:flex; gap:14px; align-items:center; padding:11px 0; border-top:1px solid var(--line); }
+  .trust-card .stat:first-child{ border-top:0; }
+  .trust-card .stat .num{ font-size:24px; font-weight:800; color:var(--teal); min-width:74px; }
+  .trust-card .stat .lab{ font-size:13.5px; color:var(--soft); }
+  /* final cta */
+  .final{ background:linear-gradient(135deg,var(--teal-deep),var(--teal)); color:#fff; border-radius:26px; padding:48px 30px; text-align:center; }
+  .final h2{ font-size:32px; margin:0 0 8px; }
+  .final p{ color:rgba(255,255,255,.9); font-size:17px; margin:0 0 22px; }
+  /* footer */
+  footer{ padding:34px 0 60px; text-align:center; color:var(--soft); font-size:13px; }
+  .foot-links{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-bottom:12px; }
+  .foot-links a{ color:var(--soft); text-decoration:none; font-weight:600; }
+  .foot-links a:hover{ color:var(--teal); }
+  .powered{ display:inline-flex; align-items:center; gap:6px; margin-top:8px; opacity:.8; }
+  .powered img{ height:16px; }
+</style>
 </head>
 <body>
 
-  <!-- top bar -->
-  <header class="topbar">
-    <div class="brand" data-home role="button" tabindex="0" aria-label="AddDays — หน้าแรก">
-      <img class="brand-logo" src="assets/img/adddays-logo.svg" alt="AddDays" width="94" height="28">
-    </div>
-    <div class="topbar-right">
-      <nav class="topnav">
-        <a data-home data-i="nav_home">หน้าแรก</a>
-        <a data-learn data-i="nav_why">หลักการ</a>
-      </nav>
-      <div id="auth-slot" class="auth-slot"></div>
-      <div class="lang-toggle">
-        <button id="lang-th">ไทย</button>
-        <button id="lang-en">EN</button>
+<!-- NAV -->
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img src="/assets/img/adddays-logo.svg" alt="AddDays"></a>
+  <div class="nav-cta">
+    <nav class="nav-links">
+      <a href="/">หน้าแรก</a>
+      <a href="/app.html?start=learn">หลักการ</a>
+      <a href="/app.html?start=assess">เช็คอายุ</a>
+      <a href="/app.html?start=profile">เพิ่มอายุ</a>
+      <a href="/app.html?start=fortune">เช็คดวง</a>
+      <a href="/research.html">งานวิจัย</a>
+    </nav>
+    <a class="btn btn-primary" href="/app.html?start=profile">เปิดแอป
+      <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></header>
+
+<!-- HERO -->
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="pill"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg> แอปเพิ่มวันชีวิต · อิงงานวิจัยจริง</span>
+    <h1>เพิ่มวันให้ชีวิตคุณ <span class="hl">ทีละวัน</span></h1>
+    <p class="sub">รู้คะแนนอายุยืนของคุณจากงานวิจัยจริง ลงมือปรับนิสัย สะสมแต้มสุขภาพ เลื่อนระดับ และแลกรางวัล — AddDays เปลี่ยน “สุขภาพ” ให้เป็นเกมที่ยืดอายุได้จริง</p>
+    <div class="mode-pick">
+      <span class="mode-pick-lab">เลือกโหมดประเมิน</span>
+      <div class="mode-seg" id="mode-seg">
+        <button type="button" data-mode="longevity"><b>Longevity Score</b><small>สุขภาพ &amp; พฤติกรรม</small></button>
+        <button type="button" data-mode="life"><b>Life Score</b><small>+ ความเสี่ยงอุบัติเหตุ</small></button>
       </div>
     </div>
-  </header>
-
-  <!-- ===================== HOME ===================== -->
-  <main id="home">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-        <span class="pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
-          <span data-i="brand_tag">คะแนนสุขภาพและอายุยืน</span>
-        </span>
-        <h1 data-i="hero_title">ค้นหาเวลาที่เหลือของคุณ<br>แล้วต่อเวลาไปทีละวัน</h1>
-        <p class="sub" data-i="hero_sub"></p>
-        <div class="mode-pick">
-          <span class="mode-pick-label" data-i="mode_label">เลือกโหมดประเมิน</span>
-          <div class="mode-seg" id="mode-seg">
-            <button type="button" data-mode="longevity"><b>Longevity Score</b><small data-i="mode_long_d">สุขภาพ & พฤติกรรม</small></button>
-            <button type="button" data-mode="life"><b>Life Score</b><small data-i="mode_life_d">+ ความเสี่ยงอุบัติเหตุ</small></button>
-          </div>
-        </div>
-        <div class="hero-cta">
-          <button class="btn" data-start>
-            <span data-i="hero_cta">ค้นหาเวลาที่เหลือของคุณ ฟรี!</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <button class="btn ghost" data-learn>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            <span data-i="hero_secondary">วิธีเพิ่มวันให้ชีวิต</span>
-          </button>
-        </div>
-        <div class="time">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span data-i="hero_time"></span>
-        </div>
-        </div><!-- /hero-copy -->
-
-        <div class="hero-demo" aria-hidden="true">
-          <div class="demo-tag" data-i="demo_label">ตัวอย่างผลลัพธ์</div>
-          <svg class="demo-gauge" width="200" height="128" viewBox="0 0 200 128">
-            <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/>
-            <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#34d399" stroke-width="16" stroke-linecap="round" stroke-dasharray="186 252"/>
-            <text x="100" y="98" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">74</text>
-            <text x="100" y="120" text-anchor="middle" font-size="13" fill="#9fd8cc">/ 100</text>
-          </svg>
-          <div class="demo-score-label">Longevity Score</div>
-          <div class="demo-pot"><span class="demo-pot-num">+1,460</span> <small data-i="days">วัน</small></div>
-          <div class="demo-pot-label" data-i="demo_pot_label">ศักยภาพที่ยังเพิ่มได้</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 steps -->
-    <section class="steps">
-      <div class="wrap">
-        <h2 class="sec-h" data-i="steps_head">ใช้งานง่ายใน 3 ขั้นตอน</h2>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-no">1</div>
-            <div class="step-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-5.3-8.2"/></svg></div>
-            <h3 data-i="step1_t"></h3><p data-i="step1_d"></p>
-          </div>
-          <div class="step-card">
-            <div class="step-no">2</div>
-            <div class="step-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 9 9"/><path d="M12 7v5l3 2"/></svg></div>
-            <h3 data-i="step2_t"></h3><p data-i="step2_d"></p>
-          </div>
-          <div class="step-card">
-            <div class="step-no">3</div>
-            <div class="step-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div>
-            <h3 data-i="step3_t"></h3><p data-i="step3_d"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pillars">
-      <div class="wrap">
-        <h2 data-i="pillars_head">ประเมินครบทุกมิติของการมีอายุยืน</h2>
-        <div class="pgrid">
-          <div class="pcard">
-            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
-            <h3 data-i="p_move">การออกกำลังกาย</h3><p data-i="p_move_d"></p>
-          </div>
-          <div class="pcard">
-            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 11-4 16-9 16Z"/><path d="M9 17c3-4 6-6 9-7"/></svg></div>
-            <h3 data-i="p_nut">โภชนาการ</h3><p data-i="p_nut_d"></p>
-          </div>
-          <div class="pcard">
-            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
-            <h3 data-i="p_mind">จิตใจ & สังคม</h3><p data-i="p_mind_d"></p>
-          </div>
-          <div class="pcard">
-            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <h3 data-i="p_prev">ตรวจสุขภาพ & ป้องกัน</h3><p data-i="p_prev_d"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI / deep research story -->
-    <section class="ai-band">
-      <div class="wrap">
-        <span class="ai-eyebrow" data-i="ai_eyebrow">ขับเคลื่อนด้วย AI · DEEP RESEARCH</span>
-        <h2 class="ai-head" data-i="ai_head">AI อ่านงานวิจัยแทนคุณ<br>แล้วเปลี่ยนเป็น “วัน” ในชีวิตจริง</h2>
-        <p class="ai-sub" data-i="ai_sub"></p>
-        <div class="ai-flow" id="ai-flow"></div>
-        <div class="ai-stats" id="ai-stats"></div>
-        <div class="ai-cta">
-          <button class="btn" data-start>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
-            <span data-i="hero_cta">ค้นหาเวลาที่เหลือของคุณ ฟรี!</span>
-          </button>
-          <button class="btn ghost" data-learn>
-            <span data-i="levers_all">ดูหลักการทั้งหมด</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- how to add days — levers preview -->
-    <section class="levers-preview">
-      <div class="wrap">
-        <h2 class="sec-h" data-i="levers_head">แล้วเพิ่มวันให้ชีวิตได้ยังไง?</h2>
-        <p class="sec-sub" data-i="levers_sub"></p>
-        <div class="lever-stats" id="home-levers"></div>
-        <div class="levers-more">
-          <button class="btn dark" data-learn>
-            <span data-i="levers_all">ดูหลักการทั้งหมด</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- credibility -->
-    <section class="cred">
-      <div class="wrap">
-        <h2 data-i="cred_head">สร้างบนงานวิจัยจริง ไม่ใช่การคาดเดา</h2>
-        <p data-i="cred_sub"></p>
-        <div class="cred-sources">Life&#8217;s Essential 8 · Fadnes 2022 · Moore 2012 · Jha 2013 · PSC 2009 · ERFC 2011 · Li 2018</div>
-      </div>
-    </section>
-
-    <!-- final CTA -->
-    <section class="cta-band">
-      <div class="wrap">
-        <h2 data-i="cta_head">พร้อมรู้ตัวเลขของคุณหรือยัง?</h2>
-        <p data-i="cta_sub"></p>
-        <button class="btn" data-start>
-          <span data-i="cta_btn">ค้นหาเวลาที่เหลือของคุณ</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== ASSESSMENT ===================== -->
-  <section id="assess" class="assess hidden">
-    <div class="wrap">
-      <div class="assess-card" id="assess-card"></div>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="/app.html?start=assess">เริ่มฟรี — ค้นหาเวลาที่เหลือ
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-outline-light" href="/app.html?start=fortune">เช็คดวง</a>
     </div>
-  </section>
-
-  <!-- ===================== RESULTS ===================== -->
-  <section id="results" class="results hidden">
-    <div class="wrap" id="results-body"></div>
-  </section>
-
-  <!-- ===================== LEARN / HOW IT WORKS ===================== -->
-  <section id="learn" class="learn-page hidden">
-    <div class="wrap" id="learn-body"></div>
-  </section>
-
-  <!-- ===================== MY PROFILE ===================== -->
-  <section id="profile" class="profile-page hidden">
-    <div class="wrap" id="profile-body"></div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-links">
-        <a data-home data-i="nav_home">หน้าแรก</a>
-        <a data-learn data-i="nav_why">หลักการ</a>
-      </div>
-      <div data-i="footer"></div>
-      <div style="margin-top:6px">AddDays · © 2026</div>
-      <a class="powered" href="https://checkrace.com" target="_blank" rel="noopener">Powered by <img src="assets/checkrace.svg" alt="Checkrace"></a>
+    <div class="trust"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="M9 12l2 2 4-4"/></svg> ไม่ต้องสมัครก็ลองได้ · ฟรี · ติดตั้งเป็นแอปบนมือถือได้</div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-top">
+      <span class="mock-tier"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg> ระดับ Vital</span>
+      <span style="font-size:12px;color:var(--soft)">แต้มสุขภาพ 4,200</span>
     </div>
-  </footer>
+    <svg class="gauge" width="200" height="120" viewBox="0 0 200 120">
+      <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#e8f2ef" stroke-width="15" stroke-linecap="round"/>
+      <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#0d9488" stroke-width="15" stroke-linecap="round" stroke-dasharray="186 252"/>
+      <text x="100" y="96" text-anchor="middle" font-size="40" font-weight="800" fill="#0a332b">74</text>
+    </svg>
+    <div class="mock-le"><div class="lab">คะแนนอายุยืน · อายุขัยโดยประมาณ ~80 ปี</div></div>
+    <div class="mock-pot"><div><div class="l">ศักยภาพที่ยังเพิ่มได้</div></div><div class="n">+1,460 วัน</div></div>
+  </div>
+</div></section>
 
-  <script src="assets/js/icons.js?v=20260618j"></script>
-  <script src="assets/js/i18n.js?v=20260618j"></script>
-  <script src="assets/js/auth.js?v=20260618j"></script>
-  <script src="assets/js/config.js?v=20260618j"></script>
-  <script src="assets/js/engine.js?v=20260618j"></script>
-  <script src="assets/js/app.js?v=20260618j"></script>
+<!-- HOW / LOOP -->
+<section id="how"><div class="wrap">
+  <div class="sec-h"><h2>เปลี่ยนสุขภาพให้เป็นเกมที่ยืดอายุ</h2><p>5 ขั้นตอนง่ายๆ ที่ทำให้คุณกลับมาทุกวัน — ยิ่งทำ ยิ่งเพิ่มวัน</p></div>
+  <div class="loop">
+    <div class="loop-step"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-5.3-8.2"/></svg></div><div class="n">01</div><h3>ประเมิน</h3><p>รู้คะแนนอายุยืน + อายุขัยโดยประมาณ</p></div>
+    <div class="loop-step"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><div class="n">02</div><h3>ลงมือ</h3><p>ออกกำลัง ตรวจสุขภาพ ปรับนิสัย</p></div>
+    <div class="loop-step"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div><div class="n">03</div><h3>ได้แต้ม</h3><p>ทุกกิจกรรมดีๆ = แต้มสุขภาพ</p></div>
+    <div class="loop-step"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div><div class="n">04</div><h3>เลื่อนระดับ</h3><p>Spark → Glow → Vital → Radiant</p></div>
+    <div class="loop-step"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></svg></div><div class="n">05</div><h3>แลกรางวัล</h3><p>ใช้แต้มแลกของจากพาร์ตเนอร์</p></div>
+  </div>
+</div></section>
+
+<!-- FEATURES -->
+<section id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-h"><h2>ทุกอย่างในแอปเดียว</h2><p>ออกแบบมาให้ “รู้ ลงมือ และเห็นผล” อย่างสนุก</p></div>
+  <div class="feat-grid">
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg></div><h3>Longevity Score</h3><p>คะแนนอายุยืนจาก 8 มิติสุขภาพ คำนวณด้วยค่าจากงานวิจัยตีพิมพ์จริง</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div><h3>แผนเพิ่มวัน +X วัน</h3><p>บอกชัดว่าแต่ละพฤติกรรมเพิ่มอายุได้กี่วัน เรียงตามผลกระทบ</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></div><h3>แต้มสุขภาพ & ระดับ</h3><p>สะสมแต้มจากกิจกรรมจริง เลื่อนระดับ Spark → Radiant</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></svg></div><h3>รางวัลจากพาร์ตเนอร์</h3><p>แลกแต้มเป็นเครดิต/คูปอง — เร็วๆ นี้เชื่อม RunShup</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>เช็คอิน & เป้ารายสัปดาห์</h3><p>เช็คอินทุกวัน ทำเป้าสัปดาห์ให้ครบ รับโบนัส</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><h3>เชื่อม Strava</h3><p>ซิงค์กิจกรรมออกกำลังกายอัตโนมัติ รับแต้มที่พิสูจน์ได้จริง</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>อิงงานวิจัยจริง</h3><p>โปร่งใส มีหน้าอ้างอิงงานวิจัยทั้งหมด — ไม่ใช่การคาดเดา</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>ติดตั้งเป็นแอป</h3><p>เพิ่มลงหน้าจอหลัก ใช้เหมือนแอปจริง ทำงานได้แม้ออฟไลน์</p></div>
+    <div class="feat"><div class="ic"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div><h3>เช็คดวงสนุกๆ</h3><p>ดูดวงจากวันเกิด แล้วเฉลยว่า “ของจริง” อยู่ที่สิ่งที่คุณทำ</p></div>
+  </div>
+</div></section>
+
+<!-- TIERS -->
+<section id="tiers" class="tier-band"><div class="wrap">
+  <div class="sec-h"><h2>ยิ่งดูแลตัวเอง ยิ่งเลื่อนระดับ</h2><p>สะสมแต้มสุขภาพเพื่อไต่ระดับ — ใช้แต้มแลกของไม่ทำให้ระดับตก</p></div>
+  <div class="tiers">
+    <div class="tier"><div class="dot" style="background:var(--spark)"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></div><h3>Spark</h3><div class="pts">เริ่มต้น</div></div>
+    <div class="tier"><div class="dot" style="background:var(--glow)"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></div><h3>Glow</h3><div class="pts">1,500 แต้ม</div></div>
+    <div class="tier"><div class="dot" style="background:var(--vital)"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></div><h3>Vital</h3><div class="pts">4,000 แต้ม</div></div>
+    <div class="tier"><div class="dot" style="background:var(--radiant)"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/><path d="M8.5 3 6 9l6 12M15.5 3 18 9l-6 12"/></svg></div><h3>Radiant</h3><div class="pts">8,000 แต้ม</div></div>
+  </div>
+</div></section>
+
+<!-- TRUST -->
+<section><div class="wrap trust-band">
+  <div>
+    <div class="sec-h" style="text-align:left;margin:0"><h2 style="text-align:left">สร้างบนงานวิจัยจริง ไม่ใช่การคาดเดา</h2>
+      <p>ทุกคะแนนคำนวณจากค่าสัมประสิทธิ์ในเปเปอร์ตีพิมพ์ระดับนานาชาติ แล้วปรับเทียบด้วย deep research หลายรอบ — เปิดให้ตรวจสอบได้ทั้งหมด</p></div>
+    <div class="src-pills">
+      <span class="src-pill">Life’s Essential 8</span><span class="src-pill">Fadnes 2022 (PLoS Med)</span>
+      <span class="src-pill">Moore 2012</span><span class="src-pill">Jha 2013 (NEJM)</span>
+      <span class="src-pill">Li 2018 (Circulation)</span><span class="src-pill">AQLI / PM2.5</span>
+    </div>
+    <div style="margin-top:18px"><a class="btn btn-ghost" href="/research.html">ดูงานวิจัยทั้งหมด
+      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="trust-card">
+    <div class="stat"><div class="num">10M+</div><div class="lab">คนในงานวิจัยที่อ้างอิง</div></div>
+    <div class="stat"><div class="num">25+</div><div class="lab">ปัจจัยสุขภาพที่วิเคราะห์</div></div>
+    <div class="stat"><div class="num">~14</div><div class="lab">ปี — เพดานยืดอายุที่งานวิจัยพบ (Li 2018)</div></div>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section><div class="wrap"><div class="final">
+  <h2>พร้อมเพิ่มวันให้ชีวิตคุณหรือยัง?</h2>
+  <p>ใช้เวลาไม่ถึง 3 นาที รู้คะแนนอายุยืนของคุณ — ฟรี</p>
+  <a class="btn btn-light" href="/app.html?start=assess">เริ่มเลย — ค้นหาเวลาที่เหลือ
+    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></section>
+
+<!-- FOOTER -->
+<footer><div class="wrap">
+  <div class="foot-links">
+    <a href="/app.html?start=profile">เปิดแอป</a><a href="/app.html?start=fortune">เช็คดวง</a>
+    <a href="/research.html">งานวิจัยอ้างอิง</a><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a>
+  </div>
+  <div>AddDays — แอปเพิ่มวันชีวิต · © 2026</div>
+  <a class="powered" href="https://checkrace.com" target="_blank" rel="noopener">Powered by <img src="/assets/checkrace.svg" alt="Checkrace"></a>
+</div></footer>
+
+<script>
+  // Mode picker — persist the chosen assessment mode; the app reads it on start.
+  (function () {
+    var KEY = 'adddays_mode', cur = 'longevity';
+    try { var s = localStorage.getItem(KEY); if (s === 'life' || s === 'longevity') cur = s; } catch (e) {}
+    var seg = document.getElementById('mode-seg');
+    function paint() { seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === cur); }); }
+    seg.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () { cur = b.getAttribute('data-mode'); try { localStorage.setItem(KEY, cur); } catch (e) {} paint(); };
+    });
+    paint();
+  })();
+  // PWA service worker (skip on localhost so dev preview stays uncached).
+  if ('serviceWorker' in navigator && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
 </body>
 </html>

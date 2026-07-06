@@ -13,6 +13,8 @@ window.ADDAYS_CONFIG = (function () {
   return {
     mode: mode,
     accidentEnabled: mode === 'life',
-    setMode: function (m) { if (m !== 'life' && m !== 'longevity') return; try { localStorage.setItem(KEY, m); } catch (e) {} }
+    setMode: function (m) { if (m !== 'life' && m !== 'longevity') return; try { localStorage.setItem(KEY, m); } catch (e) {} },
+    // Web Push VAPID public key (safe to embed; the matching private key is a Worker secret).
+    vapidPublic: 'BPz1EwtI-j6rsxRRjk8cGXwkuDv5Ok_ztn2sRXIGKi4YvOJqYjX5bRiCIYpnDGN9OloVYK5fpG45UDx0wh4B05c'
   };
 })();

@@ -23,6 +23,12 @@ window.ICON = (function () {
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     pulse: '<path d="M3 12h3l2-5 4 10 2-5h7"/>',
+    wind: '<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 16h13a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 12h16a2.5 2.5 0 1 0-2.5-2.5"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>',
+    gem: '<path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/><path d="M8.5 3 6 9l6 12M15.5 3 18 9l-6 12"/>',
+    flame: '<path d="M12 3c.5 2.5 2 4.4 3.5 5.8C17 10 18 11.6 18 14a6 6 0 0 1-12 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5A2.5 2.5 0 0 0 12 11c0-1.4-.5-2-1-3-.8-1.6-.3-3.4 1-5Z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/>',
     download: '<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>'
   };
   return function (name, size) {

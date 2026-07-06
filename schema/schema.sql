@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS scores (
   delta_years    REAL,
   potential_days INTEGER,
   answers        TEXT,          -- JSON of the raw answers (to re-load / re-assess)
+  report         TEXT,          -- JSON snapshot of the full rendered report (pillars + recs + LE + mode)
   FOREIGN KEY (user_id) REFERENCES profiles(clerk_user_id) ON DELETE CASCADE
 );
 

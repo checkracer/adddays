@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>งานวิจัยเบื้องหลัง AddDays · The Research Behind AddDays</title>
+  <meta name="description" content="AddDays สร้างบนงานวิจัยประชากรจริงและ deep research — รวมแหล่งอ้างอิงทั้งหมดที่ใช้คำนวณ Longevity Score รวมถึงหลักฐานเรื่องโหราศาสตร์กับอายุขัย">
+  <meta name="robots" content="all">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --teal:#0d9488; --deep:#0a332b; --ink:#16302b; --soft:#5b7c77; --line:#e2eae8; --bg:#f7faf9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Noto Sans Thai','Inter',system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+    .wrap { max-width:840px; margin:0 auto; padding:34px 22px 90px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    a.back { color:var(--teal); text-decoration:none; font-weight:700; font-size:14px; }
+    .toggle { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+    .toggle button { border:0; background:#fff; padding:6px 13px; cursor:pointer; font:inherit; font-size:13px; font-weight:700; color:var(--soft); }
+    .toggle button.on { background:var(--teal); color:#fff; }
+    h1 { font-size:30px; line-height:1.25; margin:16px 0 6px; color:var(--deep); }
+    .lead { color:var(--soft); font-size:16px; margin-bottom:8px; }
+    .badge { display:inline-flex; align-items:center; gap:6px; background:#e9f6f3; color:#0b6b62; font-size:12.5px; font-weight:700; border-radius:999px; padding:5px 12px; margin-bottom:18px; }
+    h2 { font-size:21px; margin:34px 0 4px; color:var(--deep); display:flex; align-items:center; gap:9px; }
+    h2 .n { width:26px; height:26px; flex:none; display:inline-flex; align-items:center; justify-content:center; background:var(--teal); color:#fff; border-radius:8px; font-size:14px; }
+    h3 { font-size:15.5px; margin:18px 0 4px; color:var(--deep); }
+    p, li { font-size:14.5px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-top:14px; }
+    .ref { border-left:3px solid var(--teal); padding:9px 0 9px 14px; margin:12px 0; }
+    .ref .t { font-weight:700; color:var(--deep); }
+    .ref .n { color:var(--teal); font-weight:700; font-size:13px; }
+    .ref .c { color:var(--soft); font-size:13px; }
+    .verdict { display:inline-block; font-size:11.5px; font-weight:800; border-radius:6px; padding:2px 8px; margin-left:4px; }
+    .v-strong { background:#dcfce7; color:#166534; }
+    .v-real { background:#e0f2fe; color:#075985; }
+    .v-none { background:#fee2e2; color:#991b1b; }
+    .muted { color:var(--soft); font-size:13px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:620px){ .grid2{ grid-template-columns:1fr; } h1{font-size:25px;} }
+    .pill-row { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 2px; }
+    .src-pill { background:#eef5f3; border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:12px; color:#2c5048; font-weight:600; }
+    .cta { display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; }
+    .btn { display:inline-flex; align-items:center; gap:7px; background:var(--deep); color:#fff; border:0; border-radius:11px; padding:12px 18px; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+    .btn.ghost { background:#fff; color:var(--deep); border:1px solid var(--line); }
+    .note { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; border-radius:12px; padding:12px 15px; font-size:13px; margin-top:16px; }
+    [data-lang]{ display:none; }
+    html[lang="th"] [data-lang="th"], html[lang="en"] [data-lang="en"] { display:block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="/">← AddDays</a>
+      <div class="toggle"><button id="t-th" class="on">ไทย</button><button id="t-en">EN</button></div>
+    </div>
+
+    <!-- ============ TH ============ -->
+    <div data-lang="th">
+      <div class="badge">🔬 อ้างอิงจาก Deep Research + งานวิจัยประชากรจริง</div>
+      <h1>งานวิจัยเบื้องหลัง AddDays</h1>
+      <p class="lead">AddDays ไม่ใช่การคาดเดา — ทุกคะแนนและทุกคำแนะนำคำนวณจากค่าสัมประสิทธิ์ที่ดึงจากงานวิจัยตีพิมพ์ระดับนานาชาติ (PLoS Medicine, Lancet, NEJM, JAMA, Circulation, Nature ฯลฯ) แล้วปรับเทียบด้วยกระบวนการ deep research หลายรอบ หน้านี้รวบรวมแหล่งอ้างอิงทั้งหมดให้ตรวจสอบได้</p>
+
+      <h2><span class="n">1</span> วิธีที่เราสร้าง AddDays</h2>
+      <div class="card">
+        <p>เราใช้กรอบ <b>Life’s Essential 8</b> ของ American Heart Association เป็นแกน แล้วต่อยอดด้วยปัจจัยยืดอายุที่มีหลักฐานเชิงประจักษ์ แต่ละปัจจัยถูกแปลงเป็น “จำนวนปีเทียบกับค่าเฉลี่ยคนวัยเดียวกัน” จากค่า Hazard Ratio / Years-of-Life ในเปเปอร์ต้นทาง</p>
+        <p>เรารัน <b>deep research หลายรอบ</b> (fan-out หลายร้อย sub-agent ค้นหา → ดึง primary source → ตรวจสอบแบบปรปักษ์ → สังเคราะห์) เพื่อยืนยันตัวเลขและหาปัจจัยที่อาจตกหล่น ผลที่ได้นำมา <b>calibrate</b> เครื่องคำนวณ และเปิดเผยข้อจำกัดอย่างตรงไปตรงมา (ดูข้อ 3)</p>
+      </div>
+
+      <h2><span class="n">2</span> ปัจจัยอายุขัย — แหล่งอ้างอิงหลัก</h2>
+
+      <h3>พฤติกรรม & การเคลื่อนไหว</h3>
+      <div class="ref"><div class="t">Moore et al. 2012 — กิจกรรมทางกายยืดอายุ +1.8 / +3.4 / +4.5 ปี</div><div class="c">PLoS Medicine · ออกกำลังกายระดับแนะนำ↑ = อายุยืนขึ้น</div></div>
+      <div class="ref"><div class="t">Mandsager et al. 2018 — ความฟิตหัวใจ–ปอด (VO₂max) กับการเสียชีวิต</div><div class="c">JAMA Network Open · ฟิตยิ่งสูง เสี่ยงตายยิ่งต่ำ ไม่มีเพดาน</div></div>
+
+      <h3>โภชนาการ</h3>
+      <div class="ref"><div class="t">Fadnes et al. 2022 — โมเดล Food4HealthyLife: อาหารเหมาะสมยืดอายุ ~8–10 ปี</div><div class="c">PLoS Medicine · ถั่ว/ธัญพืชไม่ขัดสี/ปลา/ผักผลไม้↑ · เนื้อแดง/แปรรูป/น้ำตาล↓</div></div>
+      <div class="ref"><div class="t">GBD Alcohol Collaborators 2018 — ไม่มีระดับการดื่มที่ปลอดภัยอย่างแท้จริง</div><div class="c">The Lancet</div></div>
+
+      <h3>ตัวชี้วัดสุขภาพ (Body & Vitals)</h3>
+      <div class="ref"><div class="t">Prospective Studies Collaboration 2009 + Global BMI Mortality 2016 — BMI กับการตาย (HR ≈ 1.31 ต่อ 5 kg/m²)</div><div class="c">The Lancet · จุดต่ำสุด ~22; BMI 40+ เสียอายุ 8–10 ปี</div></div>
+      <div class="ref"><div class="t">Zheng et al. 2011 — BMI กับการตายในประชากร<b>เอเชีย</b></div><div class="c">NEJM · คนเอเชียเสี่ยงที่ BMI ต่ำกว่าฝรั่ง (AddDays ใช้เกณฑ์ Asia-Pacific)</div></div>
+      <div class="ref"><div class="t">Lewington et al. 2002 — ความดันโลหิต: การตายจากหลอดเลือดเพิ่ม ~2 เท่า ต่อ +20 mmHg</div><div class="c">The Lancet</div></div>
+      <div class="ref"><div class="t">Emerging Risk Factors Collaboration 2011 — เบาหวานทำให้อายุสั้นลง ~6 ปีที่อายุ 50 (HR 1.80)</div><div class="c">NEJM</div></div>
+
+      <h3>การนอน · จิตใจ · สังคม</h3>
+      <div class="ref"><div class="t">Cappuccio et al. 2010 — การนอนรูปตัว U (สั้น RR 1.12 / ยาว RR 1.30)</div><div class="c">Sleep</div></div>
+      <div class="ref"><div class="t">Holt-Lunstad et al. 2010/2015 — ความสัมพันธ์ทางสังคมส่งผลต่ออายุเทียบเท่าการเลิกบุหรี่</div><div class="c">PLoS Medicine / Perspectives on Psychological Science</div></div>
+      <div class="ref"><div class="t">Alimujiang et al. 2019 — ไร้เป้าหมายชีวิต = เสี่ยงตาย 2.43 เท่า</div><div class="c">JAMA Network Open</div></div>
+
+      <h3>การป้องกัน</h3>
+      <div class="ref"><div class="t">Jha et al. 2013 — สูบบุหรี่ทำให้อายุสั้นลง ~10 ปี; เลิกก่อน 40 กู้คืนได้เกือบหมด</div><div class="c">NEJM</div></div>
+      <div class="ref"><div class="t">Li et al. 2018 — 5 พฤติกรรมสุขภาพดี ยืดอายุ ~14 ปี (หญิง) / ~12 ปี (ชาย) ที่อายุ 50</div><div class="c">Circulation · เป็นเพดานที่ AddDays ใช้ในการบีบอัดผลรวม</div></div>
+
+      <h3>ความปลอดภัย & อุบัติเหตุ (โหมด Life Score)</h3>
+      <div class="ref"><div class="t">WHO Global Status Report on Road Safety — ไทยตายบนถนน ~32.7/100,000, ~75% เป็นมอเตอร์ไซค์</div><div class="c">อันดับ 1 สาเหตุการตายของคนอายุ 10–29 ปี</div></div>
+      <div class="ref"><div class="t">Liu et al. (Cochrane) — หมวกกันน็อกลดความเสี่ยงเสียชีวิตราว 42% (OR ~0.58)</div><div class="c">· การบินพาณิชย์ความเสี่ยง ≈ 0 เทียบเครื่องเล็ก · WHO–ILO ภาระอาชีพเสี่ยง</div></div>
+
+      <h3>สิ่งแวดล้อม & ปัจจัยที่มักมองข้าม</h3>
+      <div class="ref"><div class="t">AQLI / EPIC, University of Chicago — PM2.5 ทุก +10 µg/m³ เสียอายุ ~1 ปี</div><div class="c">ภาคเหนือไทยช่วงเผาเสียได้ถึง ~3 ปี</div></div>
+      <div class="ref"><div class="t">Romandini et al. 2021 — โรคปริทันต์ RR 1.46 / ฟันหลุดหมดปาก RR 1.66</div><div class="c">Journal of Dental Research (เมตา 5.7 ล้านคน)</div></div>
+      <div class="ref"><div class="t">วัคซีนไข้หวัดใหญ่+ปอดบวม — ลดการตายในผู้สูงวัย ~23%</div><div class="c">PMC5215556 · การได้ยิน HR 1.40, ใส่เครื่องช่วยฟัง HR 0.76 (Lancet Healthy Longev 2023)</div></div>
+      <div class="ref"><div class="t">ชีพจรขณะพัก (~+9% ต่อ 10 bpm) · กาแฟแบบ J-shape · ประวัติอายุยืนของพ่อแม่ (พันธุกรรม ~20–25%)</div><div class="c">งาน cohort และ twin studies</div></div>
+
+      <h2><span class="n">3</span> ความซื่อสัตย์ & การปรับเทียบ</h2>
+      <div class="card">
+        <p>• <b>ผลไม่บวกกันตรงๆ</b> — ปัจจัยทับซ้อนกัน เราใช้การบีบอัด (tanh) จำกัดผลรวมให้อยู่ในเพดานที่งานวิจัยพบจริง (~12–14 ปี, Li 2018)</p>
+        <p>• <b>แยกถังอุบัติเหตุ/มลพิษ</b> — เพราะฆ่าคนผ่านกลไกอิสระจากโรคหัวใจ-เมตาบอลิก</p>
+        <p>• <b>ค่าเป็นช่วง ± ปี</b> ไม่ใช่ตัวเลขเป๊ะ — เป็นค่าเฉลี่ยประชากร ไม่ใช่คำทำนายรายบุคคล</p>
+        <p>• <b>ลดทอนตามอายุ</b> — ผู้สูงวัยมีเวลาสะสมผลของพฤติกรรมน้อยกว่า</p>
+        <p>• <b>ปัจจัยเสี่ยงรุนแรงจำกัดเพดานคะแนน</b> ไม่ให้ดูปลอดภัยเกินจริง · <b>“ไม่ทราบ” = เป็นกลาง</b> ไม่หลอกแต้ม</p>
+        <p class="muted">หมายเหตุ: deep research ของเราใช้ระบบตรวจสอบปรปักษ์อัตโนมัติซึ่งบางครั้งถูกจำกัดอัตรา (rate-limited) ทีมจึง cross-check ตัวเลขกับ primary source ด้วยมือทุกครั้งก่อนนำมาใช้</p>
+      </div>
+
+      <h2><span class="n">4</span> โหราศาสตร์ vs วิทยาศาสตร์ <span class="verdict v-none">ดวงดาวไม่มีผล</span></h2>
+      <p class="muted">เราถูกถามบ่อยว่า “วันเดือนปีเกิด/ลัคนา/ตำแหน่งดาว ทำนายอายุได้ไหม” เราจึงรัน deep research เฉพาะเรื่องนี้ คำตอบทางวิทยาศาสตร์ชัดเจน:</p>
+      <div class="ref"><div class="t">“แฝดเวลา” (Dean &amp; Kelly) — คน 2,101 คนเกิดห่างกันเฉลี่ย 4.8 นาที (ลัคนาเดียวกัน) ตาม 110 ตัวแปร 23 ปี</div><div class="n">ความเหมือน = 0.00 ± 0.03 (แทบไม่มีเลย)</div><div class="c">ลัคนาเดียวกัน ชีวิตกลับต่างกันสิ้นเชิง → หักล้าง “วันตกฟากกำหนดชะตา” โดยตรง</div></div>
+      <div class="ref"><div class="t">Carlson 1985 — การทดสอบโหราศาสตร์แบบ double-blind</div><div class="n">นักโหราศาสตร์จับคู่ดวงกับบุคลิกได้ 24% (สุ่ม = 33%)</div><div class="c">Nature 318:419 · แย่กว่าสุ่ม</div></div>
+      <div class="ref"><div class="t">Meta-analysis 40+ งาน (~700 นักโหราศาสตร์, 1,150 ดวง)</div><div class="n">effect size 0.051 (p=0.66) = เท่าสุ่ม</div><div class="c">ส่วนบวกเล็กน้อยมาจาก publication bias</div></div>
+      <div class="ref"><div class="t">“Mars Effect” ของ Gauquelin — ข้ออ้างสถิติที่ดังที่สุด</div><div class="n">ทีมอิสระทำซ้ำ: ต่ำกว่าสุ่ม; ผลบวกมาจากการเลือกข้อมูลทีหลัง (data dredging)</div><div class="c">Comité Para, CSICOP, Benski et al. 1996 — debunked</div></div>
+      <div class="ref"><div class="t">ทดสอบเวท “อายุรทายา” / ลัคนา / เรือนที่ 8 — 254 ดวงคนเป็นมะเร็งก่อน 60 vs 498 ดวงคนอยู่เกิน 80</div><div class="n">ไม่ต่างเลยทั้ง 34 หลัก (p &gt; 0.05)</div><div class="c">หลักทำนายอายุขัยของเวทใช้ไม่ได้เชิงสถิติ</div></div>
+      <div class="ref"><div class="t">Forer 1949 — “Barnum effect”: ทำไมดูดวงรู้สึกแม่น</div><div class="n">คำทำนายโหลๆ เหมือนกันทุกคน ได้คะแนน “แม่น” 4.26/5</div><div class="c">รู้สึกแม่นเพราะสมองเรา ไม่ใช่เพราะดวงแม่น</div></div>
+      <h3>แล้ว “เดือนเกิดมีผลต่อโรค” ที่บางคนอ้าง? <span class="verdict v-real">จริงแต่เป็นชีววิทยาฤดูกาล</span></h3>
+      <div class="ref"><div class="t">Doblhammer &amp; Vaupel 2001 (PNAS) · SeaWAS 1.75 ล้านคน (JAMIA 2015) · UK Biobank ~450,000 คน</div><div class="c">เดือนเกิดสัมพันธ์กับสุขภาพ<b>จริง แต่เล็กมาก</b> (RR ~1.03–1.09) และเกิดจาก<b>วิตามินดี/การติดเชื้อในครรภ์ตามฤดู ไม่ใช่ตำแหน่งดาว</b> — และในเขตร้อนอย่างไทยที่ฤดูกาลอ่อน ผลแทบเป็นศูนย์</div></div>
+      <div class="note">บทสรุป: ตำแหน่งดวงดาว ณ เวลาเกิด <b>ไม่มีผลต่อชะตาหรืออายุขัยที่วัดได้</b> ทุกครั้งที่ทดสอบแบบมีคอนโทรล ผล = ศูนย์ สิ่งที่กำหนดอายุคุณจริงๆ คือ<b>สิ่งที่คุณทำทุกวัน</b> — ซึ่งคือสิ่งที่ AddDays วัดให้</div>
+
+      <div class="cta">
+        <a class="btn" href="/">ทำ Longevity Score ของจริง →</a>
+        <a class="btn ghost" href="/privacy.html">นโยบายความเป็นส่วนตัว</a>
+      </div>
+      <p class="muted" style="margin-top:18px">AddDays เป็นเครื่องมือเพื่อการศึกษาและสร้างแรงจูงใจ ไม่ใช่การวินิจฉัยทางการแพทย์ · © 2026</p>
+    </div>
+
+    <!-- ============ EN ============ -->
+    <div data-lang="en">
+      <div class="badge">🔬 Built on deep research + real population studies</div>
+      <h1>The Research Behind AddDays</h1>
+      <p class="lead">AddDays is not guesswork — every score and recommendation is computed from coefficients drawn from peer-reviewed international studies (PLoS Medicine, Lancet, NEJM, JAMA, Circulation, Nature, etc.), then calibrated through multiple rounds of deep research. This page compiles all the sources so you can check them.</p>
+
+      <h2><span class="n">1</span> How we built AddDays</h2>
+      <div class="card">
+        <p>We use the American Heart Association’s <b>Life’s Essential 8</b> as the backbone, extended with additional evidence-based longevity factors. Each factor is converted into “years vs the average person your age” using the Hazard Ratios / years-of-life from the source papers.</p>
+        <p>We ran <b>multiple deep-research passes</b> (hundreds of fan-out sub-agents searching → fetching primary sources → adversarially verifying → synthesising) to confirm the numbers and find missing factors, then <b>calibrated</b> the engine and disclosed its limits honestly (see §3).</p>
+      </div>
+
+      <h2><span class="n">2</span> Longevity factors — key sources</h2>
+      <h3>Behaviour & movement</h3>
+      <div class="ref"><div class="t">Moore et al. 2012 — leisure activity adds +1.8 / +3.4 / +4.5 yrs</div><div class="c">PLoS Medicine</div></div>
+      <div class="ref"><div class="t">Mandsager et al. 2018 — cardiorespiratory fitness & mortality (no ceiling)</div><div class="c">JAMA Network Open</div></div>
+      <h3>Nutrition</h3>
+      <div class="ref"><div class="t">Fadnes et al. 2022 — Food4HealthyLife: optimal diet adds ~8–10 yrs</div><div class="c">PLoS Medicine</div></div>
+      <div class="ref"><div class="t">GBD Alcohol Collaborators 2018 — no safe level of drinking</div><div class="c">The Lancet</div></div>
+      <h3>Body & vitals</h3>
+      <div class="ref"><div class="t">PSC 2009 + Global BMI Mortality 2016 — BMI & mortality (HR ≈ 1.31 per 5 kg/m²)</div><div class="c">The Lancet · nadir ~22; BMI 40+ costs 8–10 yrs</div></div>
+      <div class="ref"><div class="t">Zheng et al. 2011 — BMI & mortality in <b>Asians</b></div><div class="c">NEJM · risk at lower BMI than Western cohorts (AddDays uses Asia-Pacific cut-offs)</div></div>
+      <div class="ref"><div class="t">Lewington et al. 2002 — vascular mortality ~doubles per +20 mmHg systolic</div><div class="c">The Lancet</div></div>
+      <div class="ref"><div class="t">Emerging Risk Factors Collaboration 2011 — diabetes ~6 yrs lost at 50 (HR 1.80)</div><div class="c">NEJM</div></div>
+      <h3>Sleep · mind · social</h3>
+      <div class="ref"><div class="t">Cappuccio et al. 2010 — U-shaped sleep (short RR 1.12 / long RR 1.30)</div><div class="c">Sleep</div></div>
+      <div class="ref"><div class="t">Holt-Lunstad et al. 2010/2015 — social connection rivals quitting smoking</div><div class="c">PLoS Medicine / Perspectives on Psychological Science</div></div>
+      <div class="ref"><div class="t">Alimujiang et al. 2019 — low purpose = 2.43× mortality</div><div class="c">JAMA Network Open</div></div>
+      <h3>Prevention</h3>
+      <div class="ref"><div class="t">Jha et al. 2013 — smoking costs ~10 yrs; quitting before 40 recovers most</div><div class="c">NEJM</div></div>
+      <div class="ref"><div class="t">Li et al. 2018 — 5 low-risk habits add ~14 yrs (women) / ~12 (men) at 50</div><div class="c">Circulation · the empirical ceiling AddDays compresses toward</div></div>
+      <h3>Safety & accidents (Life Score)</h3>
+      <div class="ref"><div class="t">WHO Road Safety — Thailand ~32.7/100k road deaths, ~75% motorcyclists</div><div class="c">#1 cause of death ages 10–29 · Cochrane/Liu helmets OR ~0.58 (−42% deaths) · WHO–ILO occupational</div></div>
+      <h3>Environment & overlooked factors</h3>
+      <div class="ref"><div class="t">AQLI / EPIC, U. Chicago — PM2.5 costs ~1 yr per +10 µg/m³</div><div class="c">Northern-Thai haze season can cost ~3 yrs</div></div>
+      <div class="ref"><div class="t">Romandini et al. 2021 — periodontitis RR 1.46 / edentulism RR 1.66</div><div class="c">Journal of Dental Research</div></div>
+      <div class="ref"><div class="t">Flu+pneumococcal vaccination −23% mortality in elders (PMC5215556) · hearing loss HR 1.40, aided HR 0.76 (Lancet Healthy Longev 2023) · resting HR · coffee · parental longevity (~20–25% heritable)</div></div>
+
+      <h2><span class="n">3</span> Honesty & calibration</h2>
+      <div class="card">
+        <p>• <b>Effects don’t simply add</b> — overlapping factors are tanh-compressed to the real ~12–14 yr ceiling (Li 2018).</p>
+        <p>• <b>Accidents/pollution scored in a separate bucket</b> (independent death pathways).</p>
+        <p>• <b>Results are a ± year range</b>, a population average, not a personal prediction.</p>
+        <p>• <b>Age-attenuated</b> gains; <b>severe risks cap the score</b>; <b>“unknown” = neutral</b>.</p>
+        <p class="muted">Note: our deep-research uses an automated adversarial verifier that is sometimes rate-limited; the team manually cross-checks every number against the primary source before use.</p>
+      </div>
+
+      <h2><span class="n">4</span> Astrology vs science <span class="verdict v-none">stars have no effect</span></h2>
+      <p class="muted">We’re often asked whether a birth date / ascendant / planetary position predicts lifespan, so we deep-researched it. The science is unambiguous:</p>
+      <div class="ref"><div class="t">“Time twins” (Dean &amp; Kelly) — 2,101 people born ~4.8 min apart (same ascendant), 110 variables over 23 yrs</div><div class="n">Similarity = 0.00 ± 0.03 (essentially none)</div><div class="c">Same chart, completely different lives → directly refutes “birth moment = destiny”</div></div>
+      <div class="ref"><div class="t">Carlson 1985 — double-blind test of astrology</div><div class="n">Astrologers matched charts to personality at 24% (chance = 33%)</div><div class="c">Nature 318:419 · worse than chance</div></div>
+      <div class="ref"><div class="t">Meta-analysis of 40+ studies (~700 astrologers, 1,150 charts)</div><div class="n">effect size 0.051 (p=0.66) = chance</div></div>
+      <div class="ref"><div class="t">Gauquelin “Mars effect” — the most famous statistical claim</div><div class="n">Independent replications: below chance; the positive came from post-hoc data dredging</div><div class="c">Comité Para, CSICOP, Benski et al. 1996 — debunked</div></div>
+      <div class="ref"><div class="t">Vedic “Ayurdaya” / ascendant / 8th-house test — 254 cancer-before-60 vs 498 lived-past-80 charts</div><div class="n">No difference across all 34 entities (p &gt; 0.05)</div></div>
+      <div class="ref"><div class="t">Forer 1949 — the “Barnum effect”: why horoscopes feel accurate</div><div class="n">A single generic reading given to everyone was rated 4.26/5 “accurate”</div></div>
+      <h3>What about “birth month & disease”? <span class="verdict v-real">real but seasonal biology</span></h3>
+      <div class="ref"><div class="t">Doblhammer &amp; Vaupel 2001 (PNAS) · SeaWAS 1.75M (JAMIA 2015) · UK Biobank ~450k</div><div class="c">Birth month does correlate with health — but <b>tiny</b> (RR ~1.03–1.09) and driven by <b>seasonal vitamin D / in-utero infection, not planets</b>. In tropical Thailand (weak seasonality) the effect is essentially nil.</div></div>
+      <div class="note">Bottom line: planetary positions at birth have <b>no measurable effect</b> on destiny or lifespan — every controlled test returns zero. What actually determines your lifespan is <b>what you do every day</b> — which is exactly what AddDays measures.</div>
+
+      <div class="cta">
+        <a class="btn" href="/">Take the real Longevity Score →</a>
+        <a class="btn ghost" href="/privacy.html">Privacy Policy</a>
+      </div>
+      <p class="muted" style="margin-top:18px">AddDays is an educational, motivational tool — not a medical diagnosis · © 2026</p>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var saved='th';
+      try{ var s=localStorage.getItem('adddays_lang'); if(s==='en'||s==='th') saved=s; }catch(e){}
+      function set(l){ document.documentElement.lang=l; document.getElementById('t-th').classList.toggle('on',l==='th'); document.getElementById('t-en').classList.toggle('on',l==='en'); }
+      document.getElementById('t-th').onclick=function(){set('th');};
+      document.getElementById('t-en').onclick=function(){set('en');};
+      set(saved);
+    })();
+  </script>
+</body>
+</html>

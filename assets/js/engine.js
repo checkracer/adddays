@@ -24,7 +24,7 @@
  * linearly in reality, so the engine applies diminishing-returns compression.
  * ==========================================================================*/
 
-window.ADDDAYS = window.VITALIS = (function () {
+window.ADDDAYS = (function () {
   'use strict';
 
   /* ---- i18n helper: every label is {th, en} ---- */
@@ -57,6 +57,16 @@ window.ADDDAYS = window.VITALIS = (function () {
   // ~14 yrs — matching that empirical bound.
   var SWING = 7;
   function compress(x) { return SWING * Math.tanh(x / SWING); }
+  // External & environmental causes (accidents, air pollution) kill through
+  // mechanisms that are largely INDEPENDENT of the correlated cardio-metabolic
+  // lifestyle cluster — a crash or PM2.5 doesn't care that you also smoke. So
+  // they get their OWN lighter compression bucket; the two deltas are summed.
+  // This keeps accident/pollution risk responsive even for an already-unhealthy
+  // profile (whose health bucket is near tanh saturation).
+  var SWING_EXT = 6;
+  function compressExt(x) { return SWING_EXT * Math.tanh(x / SWING_EXT); }
+  // Field ids whose effect routes to the independent external/environmental bucket.
+  var EXT_IDS = { moto: 1, driving: 1, air: 1, extreme: 1, occupation: 1, pm25: 1 };
 
   /* ---- baseline remaining life expectancy (period life table, TH-blended) ---- */
   var LE_MALE = [[0, 73], [10, 64], [20, 54], [30, 45], [40, 36], [50, 27], [60, 19], [70, 12], [80, 7], [90, 4]];
@@ -115,11 +125,13 @@ window.ADDDAYS = window.VITALIS = (function () {
       worst: -2.0, best: 0.6, optimal: 7.5,
       pts: [[3, -2.0], [5, -1.2], [6, -0.4], [7, 0.5], [7.5, 0.6], [8, 0.4], [9, -0.6], [10, -1.5], [12, -2.0]]
     },
-    // Global BMI Mortality Collaboration 2016 / PSC 2009 Lancet: nadir ~22-25,
-    // HR ~1.31 per 5 kg/m2 above 25; BMI 40-45 ≈ 8-10 years of life lost.
+    // BMI vs mortality, calibrated to ASIAN risk thresholds (WHO Asia-Pacific:
+    // overweight ≥23, obese ≥27.5; Asians carry elevated cardiometabolic risk at
+    // lower BMI than Western cohorts). Nadir ~22; penalty rises from ~23 onward.
+    // Refs: Global BMI Mortality Collaboration 2016, PSC 2009, Zheng 2011 (Asia).
     bmi: {
-      worst: -8.5, best: 0.7, optimal: 22,
-      pts: [[15, -2.0], [17, -1.0], [18.5, 0.2], [20, 0.6], [22, 0.7], [25, 0.0], [27, -0.6], [30, -1.8], [35, -4.0], [40, -6.5], [45, -8.5]]
+      worst: -9.0, best: 0.7, optimal: 22,
+      pts: [[15, -2.2], [17, -1.1], [18.5, 0.2], [20, 0.6], [22, 0.7], [23, 0.5], [25, -0.4], [27.5, -1.2], [30, -2.4], [35, -4.6], [40, -7.0], [45, -9.0]]
     }
   };
   function curveEval(key, v) {
@@ -204,10 +216,10 @@ window.ADDDAYS = window.VITALIS = (function () {
           id: 'alcohol', type: 'segmented', pillar: 'nutrition',
           label: { th: 'แอลกอฮอล์', en: 'Alcohol' }, help: { th: 'แก้ว/สัปดาห์', en: 'drinks/week' }, default: 'light',
           options: [
-            { v: 'none', label: { th: 'ไม่ดื่ม', en: 'None' }, eff: 0.3, sc: 100 },
-            { v: 'light', label: { th: '1–3', en: '1–3' }, eff: 0.1, sc: 88 },
-            { v: 'moderate', label: { th: '4–7', en: '4–7' }, eff: -0.5, sc: 60 },
-            { v: 'heavy', label: { th: '8–14', en: '8–14' }, eff: -1.8, sc: 28 },
+            { v: 'none', label: { th: 'ไม่ดื่ม', en: 'None' }, eff: 0.2, sc: 100 },
+            { v: 'light', label: { th: '1–3', en: '1–3' }, eff: 0, sc: 82 },
+            { v: 'moderate', label: { th: '4–7', en: '4–7' }, eff: -0.5, sc: 55 },
+            { v: 'heavy', label: { th: '8–14', en: '8–14' }, eff: -1.8, sc: 25 },
             { v: 'veryheavy', label: { th: '15+', en: '15+' }, eff: -3.5, sc: 0 }
           ]
         }
@@ -246,6 +258,17 @@ window.ADDDAYS = window.VITALIS = (function () {
             { v: 'borderline', label: { th: 'ก้ำกึ่ง', en: 'Borderline' }, eff: -0.4, sc: 60 },
             { v: 'high', label: { th: 'สูง', en: 'High' }, eff: -1.5, sc: 20 },
             { v: 'unknown', label: { th: 'ไม่ทราบ', en: 'Unknown' }, eff: 0, sc: 55 }
+          ]
+        },
+        {
+          id: 'disease', type: 'select', pillar: 'body', fixed: true,
+          label: { th: 'โรคประจำตัวร้ายแรง', en: 'Serious existing condition' },
+          help: { th: 'มะเร็ง / โรคหัวใจ / ไตวายเรื้อรัง / ปอดเรื้อรัง — ใช้ปรับฐานให้ตรงกับคุณ (ไม่ใช่คำแนะนำให้ "แก้")', en: 'Cancer / heart disease / chronic kidney or lung disease — calibrates your baseline (not a “fix this” lever).' },
+          default: 'none',
+          options: [
+            { v: 'none', label: { th: 'ไม่มี', en: 'None' }, eff: 0, sc: 100 },
+            { v: 'past', label: { th: 'เคยเป็น / คุมได้ / สงบแล้ว', en: 'Past / controlled / in remission' }, eff: -1.5, sc: 50 },
+            { v: 'active', label: { th: 'กำลังเป็น / รุนแรง', en: 'Active / serious' }, eff: -5.0, sc: 0 }
           ]
         }
       ]
@@ -313,7 +336,8 @@ window.ADDDAYS = window.VITALIS = (function () {
           id: 'smoking', type: 'segmented', pillar: 'prevention', label: { th: 'การสูบบุหรี่', en: 'Smoking' }, default: 'never',
           options: [
             { v: 'never', label: { th: 'ไม่เคยสูบ', en: 'Never' }, eff: 1.5, sc: 100 },
-            { v: 'former', label: { th: 'เลิกแล้ว', en: 'Former' }, eff: 0.3, sc: 70 },
+            { v: 'formerlong', label: { th: 'เลิกแล้ว > 10 ปี / ก่อนอายุ 40', en: 'Quit >10 yrs / before 40' }, eff: 0.8, sc: 80 },
+            { v: 'former', label: { th: 'เพิ่งเลิก (< 10 ปี)', en: 'Quit recently (<10 yrs)' }, eff: -0.6, sc: 55 },
             { v: 'light', label: { th: 'สูบเล็กน้อย', en: 'Light' }, eff: -4.0, sc: 25 },
             { v: 'heavy', label: { th: 'สูบจัด', en: 'Heavy' }, eff: -9.0, sc: 0 }
           ]
@@ -324,6 +348,90 @@ window.ADDDAYS = window.VITALIS = (function () {
             { v: 'regular', label: { th: 'สม่ำเสมอทุกปี', en: 'Regular (yearly)' }, eff: 0.8, sc: 100 },
             { v: 'occasional', label: { th: 'นานๆ ครั้ง', en: 'Occasional' }, eff: 0, sc: 55 },
             { v: 'never', label: { th: 'ไม่เคยตรวจ', en: 'Never' }, eff: -0.7, sc: 0 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'environment', icon: 'wind',
+      title: { th: 'สิ่งแวดล้อม & ปัจจัยเพิ่มเติม', en: 'Environment & extra factors' },
+      desc: { th: 'ปัจจัยที่งานวิจัยล่าสุดชี้ว่าส่งผลต่ออายุขัย — มลพิษอากาศ พันธุกรรม และสัญญาณสุขภาพที่มักถูกมองข้าม', en: 'Newer evidence-based factors: air pollution, genetics, and often-overlooked health signals.' },
+      fields: [
+        {
+          id: 'pm25', type: 'select', pillar: 'extra',
+          label: { th: 'คุณภาพอากาศที่คุณหายใจเป็นประจำ (PM2.5)', en: 'Air quality where you live (PM2.5)' },
+          help: { th: 'พิจารณาทั้งปี รวมฤดูฝุ่น/เผา', en: 'Consider the whole year, including haze/burning season.' }, default: 'average',
+          options: [
+            { v: 'clean', label: { th: 'อากาศดี (ชนบท/ชายทะเล ฝุ่นต่ำ)', en: 'Clean (rural/coastal, low dust)' }, eff: 0.6, sc: 100 },
+            { v: 'average', label: { th: 'ปานกลาง (เมืองทั่วไป)', en: 'Average (typical city)' }, eff: 0, sc: 65 },
+            { v: 'bad', label: { th: 'แย่ (เมืองใหญ่จราจรหนา/ใกล้โรงงาน)', en: 'Bad (big-city traffic / near industry)' }, eff: -1.2, sc: 30 },
+            { v: 'verybad', label: { th: 'แย่มากตามฤดู (ภาคเหนือช่วงเผา/ฝุ่นสูงหลายเดือน)', en: 'Very bad seasonal (northern haze / months of high PM2.5)' }, eff: -2.5, sc: 0 }
+          ]
+        },
+        {
+          id: 'famhistory', type: 'select', pillar: 'extra', fixed: true,
+          label: { th: 'ประวัติอายุยืนของพ่อแม่ (พันธุกรรม)', en: 'Parental longevity (genetics)' },
+          help: { th: 'พันธุกรรมอธิบายอายุขัยได้ ~20–25% — ปรับฐานให้แม่นขึ้น (แก้ไขไม่ได้)', en: 'Genes explain ~20–25% of lifespan — calibrates your baseline (not modifiable).' },
+          default: 'unknown',
+          options: [
+            { v: 'long', label: { th: 'พ่อและแม่อายุยืน (85+ หรือยังแข็งแรง)', en: 'Both parents long-lived (85+/still well)' }, eff: 1.5, sc: 100 },
+            { v: 'moderate', label: { th: 'อายุปานกลาง (70–85 ปี)', en: 'Moderate (70–85)' }, eff: 0.3, sc: 70 },
+            { v: 'unknown', label: { th: 'ไม่แน่ใจ / ไม่ทราบ', en: 'Not sure / unknown' }, eff: 0, sc: 60 },
+            { v: 'early', label: { th: 'พ่อหรือแม่เสียก่อนวัย (<60 จากโรค)', en: 'A parent died early (<60, from disease)' }, eff: -1.2, sc: 25 },
+            { v: 'veryearly', label: { th: 'ทั้งคู่เสียก่อนวัย / โรคพันธุกรรมรุนแรง', en: 'Both early / serious hereditary disease' }, eff: -2.0, sc: 0 }
+          ]
+        },
+        {
+          id: 'oralhealth', type: 'segmented', pillar: 'extra',
+          label: { th: 'สุขภาพช่องปาก & เหงือก', en: 'Oral & gum health' }, default: 'good',
+          options: [
+            { v: 'good', label: { th: 'ฟันครบ เหงือกแข็งแรง', en: 'Full teeth, healthy gums' }, eff: 0, sc: 100 },
+            { v: 'minor', label: { th: 'มีปัญหาเล็กน้อย (เหงือกอักเสบบ้าง)', en: 'Minor issues (some gum bleeding)' }, eff: -0.4, sc: 60 },
+            { v: 'perio', label: { th: 'โรคปริทันต์ / ฟันหลุดหลายซี่', en: 'Periodontitis / several teeth lost' }, eff: -1.3, sc: 25 },
+            { v: 'edentulous', label: { th: 'ฟันหลุดเกือบหมด/หมดปาก', en: 'Most/all teeth lost' }, eff: -2.0, sc: 0 }
+          ]
+        },
+        {
+          id: 'rhr', type: 'select', pillar: 'extra',
+          label: { th: 'ชีพจรขณะพัก (ครั้ง/นาที)', en: 'Resting heart rate (bpm)' },
+          help: { th: 'วัดตอนตื่นนอนเงียบๆ หรือจากนาฬิกาอัจฉริยะ', en: 'Measure at rest in the morning, or from a smartwatch.' }, default: 'unknown',
+          options: [
+            { v: 'lt60', label: { th: 'ต่ำกว่า 60 (ฟิตมาก)', en: 'Below 60 (very fit)' }, eff: 0.6, sc: 100 },
+            { v: '60s', label: { th: '60–69', en: '60–69' }, eff: 0.2, sc: 80 },
+            { v: '70s', label: { th: '70–79', en: '70–79' }, eff: -0.2, sc: 55 },
+            { v: '80s', label: { th: '80–89', en: '80–89' }, eff: -0.9, sc: 25 },
+            { v: '90plus', label: { th: '90 ขึ้นไป', en: '90+' }, eff: -1.8, sc: 0 },
+            { v: 'unknown', label: { th: 'ไม่ทราบ', en: 'Unknown' }, eff: 0, sc: 50 }
+          ]
+        },
+        {
+          id: 'vaccine', type: 'segmented', pillar: 'extra',
+          label: { th: 'วัคซีนตามวัย (ไข้หวัดใหญ่/ปอดบวม)', en: 'Age-appropriate vaccines (flu/pneumococcal)' },
+          help: { th: 'สำคัญมากขึ้นเมื่ออายุ 50+', en: 'Matters more from age 50+.' }, default: 'partial',
+          options: [
+            { v: 'full', label: { th: 'ฉีดครบตามวัย (ไข้หวัดใหญ่ทุกปี)', en: 'Up to date (yearly flu, etc.)' }, eff: 0.4, sc: 100 },
+            { v: 'partial', label: { th: 'ฉีดบ้าง ไม่สม่ำเสมอ', en: 'Some, irregular' }, eff: 0, sc: 55 },
+            { v: 'none', label: { th: 'ไม่เคยฉีด', en: 'Never' }, eff: -0.4, sc: 0 }
+          ]
+        },
+        {
+          id: 'hearing', type: 'select', pillar: 'extra',
+          label: { th: 'การได้ยิน', en: 'Hearing' }, default: 'normal',
+          options: [
+            { v: 'normal', label: { th: 'ได้ยินปกติ', en: 'Normal hearing' }, eff: 0, sc: 100 },
+            { v: 'aided', label: { th: 'หูตึง–ใช้เครื่องช่วยฟัง', en: 'Loss — using a hearing aid' }, eff: -0.4, sc: 60 },
+            { v: 'mild', label: { th: 'หูตึงเล็กน้อย (ไม่ใช้เครื่องช่วย)', en: 'Mild loss (no aid)' }, eff: -0.6, sc: 50 },
+            { v: 'unaided', label: { th: 'หูตึงปานกลาง–มาก ไม่ใช้เครื่องช่วย', en: 'Moderate–severe loss, no aid' }, eff: -1.3, sc: 0 }
+          ]
+        },
+        {
+          id: 'coffee', type: 'segmented', pillar: 'extra',
+          label: { th: 'กาแฟ', en: 'Coffee' }, help: { th: 'แก้ว/วัน', en: 'cups/day' }, default: 'moderate',
+          options: [
+            { v: 'moderate', label: { th: '1–4 แก้ว/วัน', en: '1–4 cups/day' }, eff: 0.2, sc: 100 },
+            { v: 'none', label: { th: 'ไม่ดื่ม', en: 'None' }, eff: 0, sc: 80 },
+            { v: 'high', label: { th: '5 แก้วขึ้นไป', en: '5+ cups' }, eff: 0, sc: 55 },
+            { v: 'excess', label: { th: 'มากจนใจสั่น/นอนไม่หลับ', en: 'Excess (jitters/insomnia)' }, eff: -0.3, sc: 0 }
           ]
         }
       ]
@@ -381,6 +489,7 @@ window.ADDDAYS = window.VITALIS = (function () {
     rest: { label: { th: 'การนอน', en: 'Sleep' }, icon: 'moon', weight: 0.09 },
     mind: { label: { th: 'จิตใจ & สังคม', en: 'Mind & social' }, icon: 'smile', weight: 0.14 },
     prevention: { label: { th: 'การป้องกัน', en: 'Prevention' }, icon: 'shield', weight: 0.14 },
+    extra: { label: { th: 'สิ่งแวดล้อม & อื่นๆ', en: 'Environment & extra' }, icon: 'wind', weight: 0.10 },
     safety: { label: { th: 'ความปลอดภัย', en: 'Safety' }, icon: 'alert', weight: 0.08 }
   };
 
@@ -411,7 +520,13 @@ window.ADDDAYS = window.VITALIS = (function () {
     driving: { th: 'คาดเข็มขัดนิรภัยทุกครั้ง ไม่ขับเร็ว และไม่ดื่มแล้วขับ', en: 'Always buckle up, don’t speed, and never drink-drive.' },
     air: { th: 'การบินพาณิชย์ปลอดภัยมาก ระวังเฉพาะเครื่องเล็ก/กิจกรรมทางอากาศเสี่ยง', en: 'Commercial flying is very safe — take care only with small aircraft / risky air sports.' },
     extreme: { th: 'ใช้อุปกรณ์ป้องกันมาตรฐานทุกครั้งเมื่อเล่นกีฬาผาดโผน', en: 'Always use proper safety gear for extreme sports.' },
-    occupation: { th: 'ปฏิบัติตามมาตรฐานความปลอดภัยในงานและใช้อุปกรณ์ป้องกัน (PPE)', en: 'Follow workplace safety standards and use protective equipment (PPE).' }
+    occupation: { th: 'ปฏิบัติตามมาตรฐานความปลอดภัยในงานและใช้อุปกรณ์ป้องกัน (PPE)', en: 'Follow workplace safety standards and use protective equipment (PPE).' },
+    pm25: { th: 'ลดการรับฝุ่น PM2.5 — ใช้เครื่องฟอกอากาศในห้องนอน สวม N95 วันที่ฝุ่นสูง และพิจารณาพื้นที่ที่อากาศดีกว่า', en: 'Cut PM2.5 exposure — air purifier in the bedroom, an N95 on bad-air days, and consider cleaner-air areas.' },
+    oralhealth: { th: 'ดูแลช่องปาก: แปรงฟัน + ใช้ไหมขัดฟันทุกวัน และพบทันตแพทย์/ขูดหินปูนทุก 6–12 เดือน', en: 'Care for your mouth: brush + floss daily, and a dental cleaning every 6–12 months.' },
+    rhr: { th: 'ลดชีพจรขณะพักด้วยคาร์ดิโอสม่ำเสมอ จัดการความเครียด และนอนให้พอ', en: 'Lower your resting heart rate with regular cardio, stress control, and enough sleep.' },
+    vaccine: { th: 'ฉีดวัคซีนตามวัย — ไข้หวัดใหญ่ทุกปี และปอดบวมเมื่อถึงเกณฑ์', en: 'Stay up to date — a yearly flu shot, and pneumococcal when eligible.' },
+    hearing: { th: 'ตรวจการได้ยิน และใช้เครื่องช่วยฟังถ้าจำเป็น (ลดเสี่ยงสมองเสื่อมและการเสียชีวิต)', en: 'Get a hearing test; use a hearing aid if needed (lowers dementia & mortality risk).' },
+    coffee: { th: 'ดื่มกาแฟแต่พอดี (≤4 แก้ว/วัน) และเลี่ยงคาเฟอีนช่วงบ่าย–เย็น', en: 'Keep coffee moderate (≤4 cups/day) and avoid late-day caffeine.' }
   };
 
   // Prompts for clinical values marked "unknown" — worth measuring, but with no
@@ -458,6 +573,10 @@ window.ADDDAYS = window.VITALIS = (function () {
     // also no claimable upside or recommendation — we don't advise on data we
     // don't have (the check-ups factor already nudges "go get measured").
     if (v === 'unknown') optimalEff = opt.eff || 0;
+    // Non-modifiable factors (e.g. genetics / family history) still shift the
+    // baseline, but their "optimal" is whatever you have — no phantom potential
+    // or "+days" recommendation for something you can't change.
+    if (f.fixed) optimalEff = opt.eff || 0;
     return { eff: opt.eff || 0, sc: opt.sc != null ? opt.sc : 50, optimalEff: optimalEff };
   }
 
@@ -466,7 +585,9 @@ window.ADDDAYS = window.VITALIS = (function () {
     var age = clamp(+ans.age || 35, 18, 95);
     var sex = ans.sex === 'female' ? 'female' : 'male';
 
-    var rawCurrent = 0, rawOptimal = 0;
+    // Two compression buckets: correlated health/lifestyle vs independent
+    // external/environmental (see SWING_EXT note above).
+    var rawHealth = 0, rawHealthOpt = 0, rawExt = 0, rawExtOpt = 0;
     var pillarAgg = {}; // id -> {sum, n}
     Object.keys(PILLARS).forEach(function (p) { pillarAgg[p] = { sum: 0, n: 0 }; });
 
@@ -475,8 +596,8 @@ window.ADDDAYS = window.VITALIS = (function () {
 
     eachScoredField(function (f) {
       var e = evalField(f, ans);
-      rawCurrent += e.eff;
-      rawOptimal += e.optimalEff;
+      if (EXT_IDS[f.id]) { rawExt += e.eff; rawExtOpt += e.optimalEff; }
+      else { rawHealth += e.eff; rawHealthOpt += e.optimalEff; }
       factors.push({ f: f, eff: e.eff, optimalEff: e.optimalEff });
 
       if (f.pillar && pillarAgg[f.pillar]) {
@@ -499,11 +620,19 @@ window.ADDDAYS = window.VITALIS = (function () {
 
     // life expectancy
     var baseLE = baselineAgeAtDeath(age, sex);
-    var deltaCurrent = compress(rawCurrent);
-    var deltaOptimal = compress(rawOptimal);
+    var deltaCurrent = compress(rawHealth) + compressExt(rawExt);
+    var deltaOptimal = compress(rawHealthOpt) + compressExt(rawExtOpt);
     var adjustedLE = baseLE + deltaCurrent;
     var bestLE = baseLE + deltaOptimal;
-    var totalPotentialYears = Math.max(0, bestLE - adjustedLE);
+    // Age-attenuate the modifiable upside. Most effect coefficients come from
+    // midlife cohorts, and an older person has less runway to accrue benefit, so
+    // the achievable gain tapers with age (full up to ~50 → ~35% by 90).
+    var ageFactor = clamp(1 - Math.max(0, age - 50) * 0.018, 0.35, 1);
+    var totalPotentialYears = Math.max(0, bestLE - adjustedLE) * ageFactor;
+    // Uncertainty band — this is a population-level estimate, NOT a personal
+    // prediction. Present a ± range, not a single exact number (widens with how
+    // far the profile sits from the cohort average).
+    var leBand = Math.round(clamp(4 + Math.abs(deltaCurrent) * 0.3, 4, 9));
 
     // Distribute the honest combined potential (totalPotentialYears) across the
     // levers in proportion to each factor's gap-to-optimal. This guarantees the
@@ -534,6 +663,13 @@ window.ADDDAYS = window.VITALIS = (function () {
       }
     });
 
+    // Red-flag override: a few single factors carry dominant near-term mortality
+    // risk; a weighted average can otherwise read "Good" despite a malignant risk
+    // factor. Cap the headline score so the tier can't overstate safety.
+    var redFlag = (ans.smoking === 'heavy') || (ans.glucose === 'uncontrolled') ||
+      (ans.bp === '160plus') || (bmiOf(ans) >= 38) || (ans.disease === 'active');
+    if (redFlag) overall = Math.min(overall, 44);
+
     var tier = scoreTier(overall);
 
     return {
@@ -542,10 +678,15 @@ window.ADDDAYS = window.VITALIS = (function () {
       bmi: Math.round(bmiOf(ans) * 10) / 10,
       score: overall,
       tier: tier,
+      redFlag: redFlag,
       pillars: pillars,
       baselineLE: Math.round(baseLE * 10) / 10,
       adjustedLE: Math.round(adjustedLE * 10) / 10,
+      leBand: leBand,
+      adjustedLELow: Math.round((adjustedLE - leBand) * 10) / 10,
+      adjustedLEHigh: Math.round((adjustedLE + leBand) * 10) / 10,
       deltaCurrentYears: Math.round(deltaCurrent * 10) / 10,
+      ageFactor: Math.round(ageFactor * 100) / 100,
       totalPotentialYears: Math.round(totalPotentialYears * 10) / 10,
       totalPotentialDays: Math.round(totalPotentialYears * 365),
       yearsLeft: Math.round((adjustedLE - age) * 10) / 10,

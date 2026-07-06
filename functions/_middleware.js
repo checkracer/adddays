@@ -14,7 +14,7 @@ const CORS_HEADERS = {
 };
 
 // Endpoints that don't require auth.
-const PUBLIC_ENDPOINTS = ['/api/health'];
+const PUBLIC_ENDPOINTS = ['/api/health', '/api/strava/callback', '/api/push/cron'];
 
 // In-memory JWKS cache (per worker instance — refreshes on cold start)
 let jwksCache = null;
